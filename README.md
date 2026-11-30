@@ -47,5 +47,4 @@ Khi Thầy/Cô hoặc người dùng hỏi về bất kỳ nội dung nào thu�
 
 ## 💻 Trải nghiệm trang web
 
-Truy cập trực tiếp tại: **[http://localhost:8080](http://localhost:8080)**  
-Hoặc mở tệp: `C:\Users\phucvh\.gemini\antigravity\scratch\hiu-it-support-chatbot\index.html`
+Truy cập trực tiếp tại: **https://hiu-chatbox.vercel.app**  
