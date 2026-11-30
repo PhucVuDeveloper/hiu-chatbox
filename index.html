@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phòng Công nghệ thông tin - Trường Đại học Quốc tế Hồng Bàng (HIU)</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- FontAwesome 6 for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <span><i class="fa-solid fa-phone"></i> Hotline CNTT: 028.7308.3456 (ext: 3435) | 081 7971 901</span>
+        <span class="divider">|</span>
+        <span><i class="fa-solid fa-envelope"></i> itoffice@hiu.vn</span>
+      </div>
+      <div class="topbar-right">
+        <a href="https://lecturer.hiu.vn/" target="_blank" class="topbar-link">Giảng viên</a>
+        <a href="#can-bo" class="topbar-link">Cán bộ - Nhân viên</a>
+        <a href="https://student.hiu.vn/" target="_blank" class="topbar-link">Sinh viên</a>
+        <span class="lang-flag" title="Tiếng Việt">
+          <img src="https://flagcdn.com/w20/vn.png" alt="VN" width="18" height="12">
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main navigation header -->
+  <header class="main-header">
+    <div class="container header-inner">
+      <!-- Logo HIU -->
+      <a href="https://hiu.vn" target="_blank" class="logo-box">
+        <div class="logo-symbol">H</div>
+        <div class="logo-text">
+          <span class="logo-uni">HONG BANG</span>
+          <span class="logo-sub">INTERNATIONAL UNIVERSITY</span>
+        </div>
+      </a>
+
+      <!-- Navigation links -->
+      <nav class="nav-menu">
+        <a href="https://hiu.vn" class="nav-item home-icon" title="Trang chủ"><i class="fa-solid fa-house"></i></a>
+        <div class="nav-dropdown">
+          <a href="https://hiu.vn/gioi-thieu/" class="nav-item">Giới thiệu <i class="fa-solid fa-caret-down"></i></a>
+          <div class="dropdown-content">
+            <a href="https://hiu.vn/gioi-thieu/">Tổng quan HIU</a>
+            <a href="#">Tầm nhìn - Sứ mạng</a>
+            <a href="#">Ban Giám hiệu</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a href="#" class="nav-item">Tuyển sinh <i class="fa-solid fa-caret-down"></i></a>
+          <div class="dropdown-content">
+            <a href="#">Đại học chính quy</a>
+            <a href="#">Sau đại học</a>
+            <a href="#">Học bổng</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a href="#" class="nav-item">Đào tạo <i class="fa-solid fa-caret-down"></i></a>
+          <div class="dropdown-content">
+            <a href="#">Ngành đào tạo</a>
+            <a href="#">Chương trình quốc tế</a>
+            <a href="#">Khung chương trình</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a href="#" class="nav-item">Khoa - Viện <i class="fa-solid fa-caret-down"></i></a>
+          <div class="dropdown-content">
+            <a href="#">Khoa Công nghệ thông tin</a>
+            <a href="#">Khoa Y</a>
+            <a href="#">Khoa Dược</a>
+            <a href="#">Khoa Kinh tế - Quản trị</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a href="https://hiu.vn/cuoc-song-tai-hiu/" class="nav-item">Cuộc sống tại HIU <i class="fa-solid fa-caret-down"></i></a>
+          <div class="dropdown-content">
+            <a href="https://hiu.vn/cuoc-song-tai-hiu/trai-nghiem-sinh-vien/">Trải nghiệm sinh viên</a>
+            <a href="https://job.hiu.vn/">Việc làm sinh viên</a>
+            <a href="https://hiu.vn/cuoc-song-tai-hiu/cau-lac-bo-sinh-vien/">Câu lạc bộ</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a href="#" class="nav-item">Tiện ích <i class="fa-solid fa-caret-down"></i></a>
+          <div class="dropdown-content">
+            <a href="https://student.hiu.vn/" target="_blank">Cổng Student</a>
+            <a href="https://lecturer.hiu.vn/" target="_blank">Cổng Lecturer</a>
+            <a href="https://elearning.hiu.vn" target="_blank">Hệ thống E-Learning</a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Search icon button -->
+      <div class="search-box">
+        <button class="search-btn" id="searchToggle" title="Tìm kiếm">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <div class="search-bar-popup" id="searchPopup">
+          <input type="text" placeholder="Tìm kiếm hướng dẫn, Office 365, Teams...">
+          <button class="btn-search-go"><i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Department Hero Banner Section -->
+  <section class="dept-hero">
+    <div class="hero-graphic-bg">
+      <div class="banner-svg-wrapper">
+        <svg class="hero-svg" viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="gradSky" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f8fafc" />
+              <stop offset="100%" stop-color="#eff6ff" />
+            </linearGradient>
+            <linearGradient id="gradCircle" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.2"/>
+              <stop offset="100%" stop-color="#0284c7" stop-opacity="0.05"/>
+            </linearGradient>
+          </defs>
+          <rect width="1440" height="320" fill="url(#gradSky)"/>
+          <circle cx="340" cy="160" r="140" fill="url(#gradCircle)"/>
+          <ellipse cx="600" cy="280" rx="360" ry="90" fill="#e2e8f0" opacity="0.6"/>
+          <!-- Books Graphic -->
+          <path d="M 460 220 C 520 200, 600 240, 700 210 L 700 280 C 600 295, 520 270, 460 290 Z" fill="#38bdf8" opacity="0.85"/>
+          <path d="M 460 190 C 520 170, 600 210, 700 180 L 700 220 C 600 240, 520 200, 460 220 Z" fill="#0284c7" opacity="0.95"/>
+          <path d="M 460 160 C 520 140, 600 180, 700 150 L 700 190 C 600 210, 520 170, 460 190 Z" fill="#bae6fd" opacity="0.9"/>
+          <!-- Leaf decor -->
+          <path d="M 980 140 C 950 180, 930 250, 960 300 C 990 260, 1020 200, 980 140 Z" fill="#22c55e" opacity="0.75"/>
+          <path d="M 920 190 C 900 230, 920 280, 950 300 C 940 250, 950 220, 920 190 Z" fill="#15803d" opacity="0.85"/>
+        </svg>
+      </div>
+
+      <!-- Left Badge & Breadcrumbs -->
+      <div class="container hero-content-overlay">
+        <div class="dept-title-card">
+          <h1 class="dept-title">Phòng Công nghệ thông tin</h1>
+          <div class="breadcrumbs">
+            <a href="https://hiu.vn">Home</a> <span class="sep">/</span> 
+            <a href="https://hiu.vn/phong/">Phòng</a> <span class="sep">/</span> 
+            <span class="active">Phòng Công nghệ thông tin</span>
+          </div>
+        </div>
+
+        <div class="hero-character-art">
+          <div class="hero-badge-pill">
+            <i class="fa-solid fa-headset"></i> IT Helpdesk HIU - Hỗ trợ 24/7
+          </div>
+          <div class="tech-icons-float">
+            <a href="https://portal.office.com" target="_blank" class="tech-tag"><i class="fa-solid fa-cloud"></i> Office 365</a>
+            <a href="https://elearning.hiu.vn" target="_blank" class="tech-tag"><i class="fa-solid fa-graduation-cap"></i> E-Learning</a>
+            <a href="https://student.hiu.vn" target="_blank" class="tech-tag"><i class="fa-solid fa-user-graduate"></i> student.hiu.vn</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Department Sub-navigation Tabs (Identical to https://hiu.vn/phong/phong-cong-nghe-thong-tin/) -->
+  <section class="dept-tabs-nav">
+    <div class="container">
+      <div class="tabs-slider">
+        <button class="dept-tab" data-tab="gioi-thieu">
+          <i class="fa-solid fa-star"></i> Giới thiệu
+        </button>
+        <button class="dept-tab" data-tab="nhan-su">
+          <i class="fa-solid fa-users"></i> Nhân sự
+        </button>
+        <button class="dept-tab active" data-tab="tai-lieu">
+          <i class="fa-solid fa-list-ul"></i> Tài liệu hướng dẫn
+        </button>
+        <button class="dept-tab" data-tab="qna">
+          <i class="fa-regular fa-comments"></i> Q&A
+        </button>
+        <button class="dept-tab" data-tab="dich-vu">
+          <i class="fa-solid fa-desktop"></i> Dịch vụ trực tuyến
+        </button>
+        <button class="dept-tab" data-tab="thu-thuat">
+          <i class="fa-solid fa-bolt"></i> Thủ thuật tin học
+        </button>
+        <button class="dept-tab" data-tab="van-ban">
+          <i class="fa-regular fa-file-lines"></i> Văn bản
+        </button>
+        <button class="dept-tab" data-tab="lien-he">
+          <i class="fa-solid fa-headset"></i> Liên hệ
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Area -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- TAB 1: TÀI LIỆU HƯỚNG DẪN (Active Tab from screenshot & real website) -->
+      <section id="tab-tai-lieu" class="tab-pane active">
+        <div class="cards-grid">
+          
+          <!-- Card 1: Dành cho Sinh viên -->
+          <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-danh-cho-sinh-vien/" target="_blank" class="feature-card student-card">
+            <div class="card-illu">
+              <div class="card-image-box">
+                <img src="https://hiu.vn/wp-content/uploads/2025/01/6-1.jpg" alt="Dành cho Sinh viên" class="real-card-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                <div class="illu-circle illu-blue" style="display:none;">
+                  <i class="fa-solid fa-user-graduate"></i>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer-label label-blue">
+              <h3>Dành cho Sinh viên</h3>
+              <p>Hướng dẫn Office 365, student.hiu.vn, MS Teams, E-learning, Turnitin</p>
+            </div>
+          </a>
+
+          <!-- Card 2: Dành cho Giảng viên -->
+          <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-danh-cho-giang-vien/" target="_blank" class="feature-card faculty-card">
+            <div class="card-illu">
+              <div class="card-image-box">
+                <img src="https://hiu.vn/wp-content/uploads/2025/01/5-2.jpg" alt="Dành cho Giảng viên" class="real-card-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                <div class="illu-circle illu-amber" style="display:none;">
+                  <i class="fa-solid fa-chalkboard-user"></i>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer-label label-amber">
+              <h3>Dành cho Giảng viên</h3>
+              <p>Hướng dẫn lecturer.hiu.vn, báo nghỉ/dạy bù, MS Teams, E-learning, OneUni</p>
+            </div>
+          </a>
+
+        </div>
+
+        <!-- Real HIU IT Services Grid -->
+        <div class="quick-services">
+          <div class="section-title">
+            <h2>Hệ thống dịch vụ CNTT chính yếu tại HIU</h2>
+            <div class="title-line"></div>
+          </div>
+          <div class="services-list">
+            <a href="https://student.hiu.vn" target="_blank" class="service-item">
+              <div class="service-icon"><i class="fa-brands fa-microsoft"></i></div>
+              <h4>Mật khẩu Office 365</h4>
+              <p>Xem trực tiếp trên cổng student.hiu.vn mục Thông tin sinh viên</p>
+            </a>
+            <div class="service-item" onclick="openModal('student-modal')">
+              <div class="service-icon"><i class="fa-solid fa-key"></i></div>
+              <h4>Quên pass student.hiu.vn</h4>
+              <p>Quy trình liên hệ Thầy/Cô Thư ký Khoa để được cấp lại mật khẩu</p>
+            </div>
+            <a href="https://elearning.hiu.vn" target="_blank" class="service-item">
+              <div class="service-icon"><i class="fa-solid fa-laptop-code"></i></div>
+              <h4>Cổng E-Learning HIU</h4>
+              <p>Đăng nhập bằng tài khoản Microsoft trường cấp (elearning.hiu.vn)</p>
+            </a>
+            <a href="https://hiu.vn/huong-dan-su-dung/xac-thuc-2-buoc-qua-ung-dung-microsoft-authenticator/" target="_blank" class="service-item">
+              <div class="service-icon"><i class="fa-solid fa-shield-halved"></i></div>
+              <h4>Microsoft Authenticator</h4>
+              <p>Xác thực 2 bước bảo mật và chuyển ứng dụng khi đổi máy mới</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: GIỚI THIỆU (Chức năng & Nhiệm vụ thực tế từ HIU) -->
+      <section id="tab-gioi-thieu" class="tab-pane">
+        <div class="info-block">
+          <h2>Chức năng</h2>
+          <p>Tham mưu và tổ chức, triển khai thực hiện quản lý toàn bộ hệ thống công nghệ thông tin (CNTT) thuộc Trường; bao gồm: Quản lý hệ thống mạng, hệ thống ứng dụng CNTT phục vụ hoạt động nghiên cứu, đào tạo và quản trị Trường. Xây dựng định hướng, chiến lược và phát triển CNTT để ứng dụng cho toàn bộ hoạt động của Trường trong từng giai đoạn phát triển.</p>
+          
+          <h2 style="margin-top: 25px;">Nhiệm vụ</h2>
+          <ul class="check-list">
+            <li><i class="fa-solid fa-check"></i> Hỗ trợ, tư vấn ứng dụng CNTT và thực hiện thu thập, lưu trữ, xử lý và đảm bảo an toàn thông tin trong hoạt động đào tạo và quản trị của các đơn vị trong Nhà trường.</li>
+            <li><i class="fa-solid fa-check"></i> Xây dựng, phát triển, quản lý và cung cấp các phần mềm ứng dụng, dịch vụ hạ tầng CNTT trong công tác nghiên cứu, đào tạo và quản trị của Nhà trường.</li>
+            <li><i class="fa-solid fa-check"></i> Thực hiện báo cáo định kỳ và đột xuất về tình trạng hoạt động CNTT và đề xuất hướng giải quyết sự cố liên quan đến toàn bộ hệ thống CNTT của Nhà trường.</li>
+            <li><i class="fa-solid fa-check"></i> Chịu trách nhiệm điều hành và quản lý toàn bộ hoạt động CNTT tại Trường; thiết lập, theo dõi và duy trì hoạt động liên tục đối với các hoạt động của hệ thống CNTT.</li>
+            <li><i class="fa-solid fa-check"></i> Lắp đặt, cài đặt, sửa chữa, nâng cấp thiết bị tin học, thiết bị mạng và kết nối mạng; tư vấn xây dựng các phòng máy thực hành.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- TAB 3: NHÂN SỰ (Danh sách thực tế từ web hiu.vn) -->
+      <section id="tab-nhan-su" class="tab-pane">
+        <div class="staff-table-wrapper">
+          <table class="staff-table">
+            <thead>
+              <tr>
+                <th>Họ và Tên</th>
+                <th>Chức năng & Nhiệm vụ phụ trách</th>
+                <th>Liên hệ hỗ trợ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Lê Hoàng Nhật Khánh</strong></td>
+                <td>Phụ trách chung, tham mưu cho ban giám hiệu về dự án phần mềm, hệ thống mạng của trường.</td>
+                <td><a href="mailto:itoffice@hiu.vn?subject=Lien%20he%20ThS%20Le%20Hoang%20Nhat%20Khanh" class="btn-ask-staff"><i class="fa-solid fa-envelope"></i> itoffice@hiu.vn</a></td>
+              </tr>
+              <tr>
+                <td><strong>Trần Ngọc Hải</strong></td>
+                <td>Phụ trách hệ thống mạng, các thiết bị công nghệ thông tin của tất cả các cơ sở.</td>
+                <td><a href="mailto:itoffice@hiu.vn?subject=Lien%20he%20Tran%20Ngoc%20Hai" class="btn-ask-staff"><i class="fa-solid fa-envelope"></i> itoffice@hiu.vn</a></td>
+              </tr>
+              <tr>
+                <td><strong>Trần Trọng Hiếu</strong></td>
+                <td>Phụ trách phòng máy thực hành cơ sở Điện Biên Phủ.</td>
+                <td><a href="mailto:itoffice@hiu.vn?subject=Lien%20he%20Tran%20Trong%20Hieu" class="btn-ask-staff"><i class="fa-solid fa-envelope"></i> itoffice@hiu.vn</a></td>
+              </tr>
+              <tr>
+                <td><strong>Nghiêm Đình Sáng</strong></td>
+                <td>Phụ trách hệ thống mạng, các thiết bị công nghệ thông tin của cơ sở Nguyễn Gia Trí.</td>
+                <td><a href="mailto:itoffice@hiu.vn?subject=Lien%20he%20Nghiem%20Dinh%20Sang" class="btn-ask-staff"><i class="fa-solid fa-envelope"></i> itoffice@hiu.vn</a></td>
+              </tr>
+              <tr>
+                <td><strong>Đinh Bá Khai</strong></td>
+                <td>Phụ trách hệ thống mạng, các thiết bị công nghệ thông tin của các cơ sở Điện Biên Phủ.</td>
+                <td><a href="mailto:itoffice@hiu.vn?subject=Lien%20he%20Dinh%20Ba%20Khai" class="btn-ask-staff"><i class="fa-solid fa-envelope"></i> itoffice@hiu.vn</a></td>
+              </tr>
+              <tr>
+                <td><strong>Nguyễn Đại Dương</strong></td>
+                <td>Phụ trách hỗ trợ sinh viên, giảng viên các phần mềm của nhà trường.</td>
+                <td><a href="mailto:itoffice@hiu.vn?subject=Lien%20he%20Nguyen%20Dai%20Duong" class="btn-ask-staff"><i class="fa-solid fa-envelope"></i> itoffice@hiu.vn</a></td>
+              </tr>
+              <tr>
+                <td><strong>Dương Thị Xuân Giang</strong></td>
+                <td>Phụ trách hỗ trợ sinh viên, giảng viên các phần mềm của nhà trường.</td>
+                <td><a href="mailto:itoffice@hiu.vn?subject=Lien%20he%20Duong%20Thi%20Xuan%20Giang" class="btn-ask-staff"><i class="fa-solid fa-envelope"></i> itoffice@hiu.vn</a></td>
+              </tr>
+              <tr>
+                <td><strong>Đặng Trần Tín</strong></td>
+                <td>Phụ trách hệ thống mạng, các thiết bị công nghệ thông tin của cơ sở Điện Biên Phủ.</td>
+                <td><a href="mailto:itoffice@hiu.vn?subject=Lien%20he%20Dang%20Tran%20Tin" class="btn-ask-staff"><i class="fa-solid fa-envelope"></i> itoffice@hiu.vn</a></td>
+              </tr>
+              <tr>
+                <td><strong>Phí Ngọc Sơn</strong></td>
+                <td>Phụ trách hệ thống mạng, các thiết bị công nghệ thông tin của cơ sở Nguyễn Gia Trí.</td>
+                <td><a href="mailto:itoffice@hiu.vn?subject=Lien%20he%20Phi%20Ngoc%20Son" class="btn-ask-staff"><i class="fa-solid fa-envelope"></i> itoffice@hiu.vn</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 4: Q&A (Các câu hỏi thực tế trên web hiu.vn) -->
+      <section id="tab-qna" class="tab-pane">
+        <div class="faq-container">
+          <h2>CÂU HỎI & GIẢI ĐÁP</h2>
+          
+          <div class="faq-item">
+            <div class="faq-question">1. MẬT KHẨU TÀI KHOẢN OFFICE 365 XEM Ở ĐÂU ? <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="faq-answer">
+              <p><strong>Bước 1:</strong> Mở trình duyệt, vào link: <a href="https://student.hiu.vn" target="_blank">https://student.hiu.vn</a></p>
+              <p><strong>Bước 2:</strong> Nhập Mã số sinh viên và mật khẩu, click <strong>"Đăng nhập"</strong>.</p>
+              <p><strong>Bước 3:</strong> Click menu <strong>"Thông tin chung"</strong>, chọn mục <strong>"Thông tin sinh viên"</strong>.</p>
+              <p><strong>Bước 4:</strong> Mật khẩu tài khoản Office 365 sẽ hiển thị rõ ràng tại đây.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">2. RESET MẬT KHẨU TRÊN CỔNG THÔNG TIN SINH VIÊN (student.hiu.vn) LIÊN HỆ ĐƠN VỊ NÀO ? <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="faq-answer">
+              <p>Khi các bạn quên mật khẩu trên Cổng thông tin sinh viên, các bạn liên hệ <strong>Thầy/Cô Thư ký Khoa</strong> để được hỗ trợ reset.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">3. HƯỚNG DẪN ĐĂNG NHẬP TRÊN CỔNG E-LEARNING (elearning.hiu.vn) <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="faq-answer">
+              <p>Điền email và mật khẩu tài khoản Microsoft đã được nhà trường cấp.</p>
+              <p><em>* Lưu ý: Nếu quên mật khẩu vui lòng gửi email về địa chỉ <code>itoffice@hiu.vn</code> để được reset mật khẩu.</em></p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- TAB 5: DỊCH VỤ TRỰC TUYẾN -->
+      <section id="tab-dich-vu" class="tab-pane">
+        <div class="links-portal-grid">
+          <a href="https://elearning.hiu.vn" target="_blank" class="portal-card">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <h4>E-learning</h4>
+            <span>Cổng học tập trực tuyến</span>
+          </a>
+          <a href="https://student.hiu.vn" target="_blank" class="portal-card">
+            <i class="fa-solid fa-user-graduate"></i>
+            <h4>Student</h4>
+            <span>Cổng thông tin sinh viên</span>
+          </a>
+          <a href="https://portal.office.com" target="_blank" class="portal-card">
+            <i class="fa-solid fa-envelope"></i>
+            <h4>E-mail</h4>
+            <span>Hộp thư Office 365 HIU</span>
+          </a>
+          <a href="https://www.facebook.com/hiu.itoffice" target="_blank" class="portal-card">
+            <i class="fa-brands fa-facebook"></i>
+            <h4>Fanpage IT Office</h4>
+            <span>Kênh thông báo & hỗ trợ MXH</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- TAB 6: THỦ THUẬT TIN HỌC (Tách riêng biệt theo từng chuyên mục thực tế của HIU) -->
+      <section id="tab-thu-thuat" class="tab-pane">
+        <div class="thu-thuat-container">
+          <div class="thu-thuat-header">
+            <div>
+              <h2>Thủ thuật Tin học Văn phòng</h2>
+              <p class="section-desc">Phòng Công nghệ thông tin HIU tổng hợp và phân loại các kỹ năng tin học thiết yếu phục vụ học tập và làm việc.</p>
+            </div>
+            <!-- Sub-tab filter buttons -->
+            <div class="subtabs-filter">
+              <button class="subtab-btn active" data-filter="all"><i class="fa-solid fa-layer-group"></i> Tất cả</button>
+              <button class="subtab-btn btn-word" data-filter="word"><i class="fa-solid fa-file-word"></i> Microsoft Word</button>
+              <button class="subtab-btn btn-excel" data-filter="excel"><i class="fa-solid fa-file-excel"></i> Microsoft Excel</button>
+              <button class="subtab-btn btn-ppt" data-filter="ppt"><i class="fa-solid fa-file-powerpoint"></i> PowerPoint</button>
+              <button class="subtab-btn btn-other" data-filter="other"><i class="fa-solid fa-screwdriver-wrench"></i> Thủ thuật khác</button>
+            </div>
+          </div>
+
+          <!-- NHÓM 1: THỦ THUẬT TRONG WORD -->
+          <div class="tips-group-section" data-group="word">
+            <div class="group-heading word-heading">
+              <div class="group-icon icon-word"><i class="fa-solid fa-file-word"></i></div>
+              <div>
+                <h3>Thủ thuật trong Microsoft Word</h3>
+                <span>Các mẹo định dạng văn bản, tiểu luận và đồ án chuẩn khoa học</span>
+              </div>
+            </div>
+            <div class="tips-subgrid">
+              <div class="tip-card card-word">
+                <div class="tip-badge badge-word"><i class="fa-solid fa-file-word"></i> Word</div>
+                <h4>2 cách kẻ dòng trong Word đơn giản</h4>
+                <p>Hướng dẫn dùng phím tắt gõ 3 dấu gạch ngang (---) hoặc dùng tính năng Border để tạo dòng kẻ nhanh chóng, ngay ngắn.</p>
+                <div class="tip-card-footer">
+                  <span class="tip-author"><i class="fa-solid fa-user-pen"></i> IT HIU</span>
+                  <a href="https://hiu.vn/huong-dan-su-dung/thu-thuat-trong-word/2-cach-ke-dong-trong-word-don-gian/" target="_blank" class="btn-tip-action"><i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết</a>
+                </div>
+              </div>
+
+              <div class="tip-card card-word">
+                <div class="tip-badge badge-word"><i class="fa-solid fa-file-word"></i> Word</div>
+                <h4>Tắt dấu gạch chân đỏ kiểm tra chính tả trong Word</h4>
+                <p>Khắc phục tình trạng văn bản tiếng Việt bị gạch sóng đỏ rối mắt qua thiết lập File > Options > Proofing chuẩn xác.</p>
+                <div class="tip-card-footer">
+                  <span class="tip-author"><i class="fa-solid fa-user-pen"></i> IT HIU</span>
+                  <a href="https://hiu.vn/huong-dan-su-dung/thu-thuat-trong-word/tat-dau-gach-chan-do-kiem-tra-chinh-ta-trong-word/" target="_blank" class="btn-tip-action"><i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết</a>
+                </div>
+              </div>
+
+              <div class="tip-card card-word">
+                <div class="tip-badge badge-word"><i class="fa-solid fa-file-word"></i> Word</div>
+                <h4>Mở full màn hình trong Word siêu đơn giản</h4>
+                <p>Cách ẩn thanh công cụ Ribbon và chuyển sang chế độ Focus / Full Screen giúp sinh viên và giảng viên tập trung đọc duyệt tài liệu.</p>
+                <div class="tip-card-footer">
+                  <span class="tip-author"><i class="fa-solid fa-user-pen"></i> IT HIU</span>
+                  <a href="https://hiu.vn/huong-dan-su-dung/thu-thuat-trong-word/mo-full-man-hinh-trong-word-sieu-don-gian/" target="_blank" class="btn-tip-action"><i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- NHÓM 2: THỦ THUẬT TRONG EXCEL -->
+          <div class="tips-group-section" data-group="excel">
+            <div class="group-heading excel-heading">
+              <div class="group-icon icon-excel"><i class="fa-solid fa-file-excel"></i></div>
+              <div>
+                <h3>Thủ thuật trong Microsoft Excel</h3>
+                <span>Tối ưu bảng tính, quản lý dữ liệu học tập và nghiên cứu</span>
+              </div>
+            </div>
+            <div class="tips-subgrid">
+              <div class="tip-card card-excel">
+                <div class="tip-badge badge-excel"><i class="fa-solid fa-file-excel"></i> Excel</div>
+                <h4>Thêm đơn vị tính vào dữ liệu Excel</h4>
+                <p>Định dạng Custom Format (VD: thêm "đồng", "kg", "chiếc") giúp ô tính vừa hiển thị đơn vị vừa có thể tính toán hàm cộng trừ bình thường.</p>
+                <div class="tip-card-footer">
+                  <span class="tip-author"><i class="fa-solid fa-user-pen"></i> IT HIU</span>
+                  <a href="https://hiu.vn/huong-dan-su-dung/thu-thuat-trong-excel/them-don-vi-tinh-vao-du-lieu-excel/" target="_blank" class="btn-tip-action"><i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết</a>
+                </div>
+              </div>
+
+              <div class="tip-card card-excel">
+                <div class="tip-badge badge-excel"><i class="fa-solid fa-file-excel"></i> Excel</div>
+                <h4>Các phím chức năng từ F1 đến F12 trong Excel</h4>
+                <p>Nắm vững phím tắt F2 sửa ô, F4 khóa công thức cố định dấu $, F12 lưu tệp nhanh giúp tăng 50% tốc độ xử lý bảng điểm và số liệu.</p>
+                <div class="tip-card-footer">
+                  <span class="tip-author"><i class="fa-solid fa-user-pen"></i> IT HIU</span>
+                  <a href="https://hiu.vn/huong-dan-su-dung/thu-thuat-trong-excel/cac-phim-chuc-nang-tu-f1-den-f12-trong-excel/" target="_blank" class="btn-tip-action"><i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết</a>
+                </div>
+              </div>
+
+              <div class="tip-card card-excel">
+                <div class="tip-badge badge-excel"><i class="fa-solid fa-file-excel"></i> Excel</div>
+                <h4>Cách đánh dấu khoảng trống trong Microsoft Excel</h4>
+                <p>Mẹo dùng tính năng Go To Special > Blanks để tìm nhanh và tô màu toàn bộ các ô dữ liệu còn trống trong bảng danh sách lớn.</p>
+                <div class="tip-card-footer">
+                  <span class="tip-author"><i class="fa-solid fa-user-pen"></i> IT HIU</span>
+                  <a href="https://hiu.vn/huong-dan-su-dung/thu-thuat-trong-excel/cach-danh-dau-khoang-trong-trong-microsoft-excel/" target="_blank" class="btn-tip-action"><i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- NHÓM 3: THỦ THUẬT TRONG POWERPOINT -->
+          <div class="tips-group-section" data-group="ppt">
+            <div class="group-heading ppt-heading">
+              <div class="group-icon icon-ppt"><i class="fa-solid fa-file-powerpoint"></i></div>
+              <div>
+                <h3>Thủ thuật trong PowerPoint</h3>
+                <span>Kỹ năng thuyết trình chuyên nghiệp, thiết kế slide bài giảng bắt mắt</span>
+              </div>
+            </div>
+            <div class="tips-subgrid">
+              <div class="tip-card card-ppt">
+                <div class="tip-badge badge-ppt"><i class="fa-solid fa-file-powerpoint"></i> PowerPoint</div>
+                <h4>Lưu file PowerPoint không bị lỗi font</h4>
+                <p>Cách nhúng toàn bộ font chữ (Embed Fonts) trực tiếp vào file trình chiếu để thuyết trình tại hội trường không bị mất định dạng chữ.</p>
+                <div class="tip-card-footer">
+                  <span class="tip-author"><i class="fa-solid fa-user-pen"></i> IT HIU</span>
+                  <a href="https://hiu.vn/huong-dan-su-dung/thu-thuat-trong-powerpoint/luu-file-powerpoint-khong-bi-loi-font/" target="_blank" class="btn-tip-action"><i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết</a>
+                </div>
+              </div>
+
+              <div class="tip-card card-ppt">
+                <div class="tip-badge badge-ppt"><i class="fa-solid fa-file-powerpoint"></i> PowerPoint</div>
+                <h4>Cách ghép hai file PowerPoint thành một file hoàn chỉnh</h4>
+                <p>Hướng dẫn dùng tính năng Reuse Slides để gộp bài thuyết trình nhóm của nhiều thành viên mà không bị nhảy layout hay vỡ bố cục.</p>
+                <div class="tip-card-footer">
+                  <span class="tip-author"><i class="fa-solid fa-user-pen"></i> IT HIU</span>
+                  <a href="https://hiu.vn/huong-dan-su-dung/thu-thuat-trong-powerpoint/cach-ghep-hai-file-ppt-thanh-mot-file-hoan-chinh/" target="_blank" class="btn-tip-action"><i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết</a>
+                </div>
+              </div>
+
+              <div class="tip-card card-ppt">
+                <div class="tip-badge badge-ppt"><i class="fa-solid fa-file-powerpoint"></i> PowerPoint</div>
+                <h4>Tạo hiệu ứng cọ vẽ trong PowerPoint sinh động</h4>
+                <p>Biến tấu hình ảnh và chữ theo nét cọ vẽ nghệ thuật (Brush stroke) giúp bài thuyết trình đề tài trở nên ấn tượng và sáng tạo hơn.</p>
+                <div class="tip-card-footer">
+                  <span class="tip-author"><i class="fa-solid fa-user-pen"></i> IT HIU</span>
+                  <a href="https://hiu.vn/huong-dan-su-dung/thu-thuat-trong-powerpoint/tao-hieu-ung-co-ve-trong-powerpoint-cho-bai-thuyet-trinh-them-sinh-dong/" target="_blank" class="btn-tip-action"><i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- NHÓM 4: THỦ THUẬT KHÁC (PDF, PHÍM TẮT BÀN PHÍM) -->
+          <div class="tips-group-section" data-group="other">
+            <div class="group-heading other-heading">
+              <div class="group-icon icon-other"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+              <div>
+                <h3>Thủ thuật Tiện ích & Phần mềm Khác</h3>
+                <span>Mẹo sử dụng máy tính, thao tác nhanh và phần mềm hữu ích</span>
+              </div>
+            </div>
+            <div class="tips-subgrid">
+              <div class="tip-card card-other">
+                <div class="tip-badge badge-other"><i class="fa-solid fa-keyboard"></i> Phím tắt</div>
+                <h4>3 cách nhấn chuột phải bằng bàn phím</h4>
+                <p>Cứu nguy khi chuột bị hỏng hoặc hết pin bằng phím Menu vật lý, tổ hợp Shift + F10 hoặc thiết lập Mouse Keys có sẵn trong Windows.</p>
+                <div class="tip-card-footer">
+                  <span class="tip-author"><i class="fa-solid fa-user-pen"></i> IT HIU</span>
+                  <a href="https://hiu.vn/huong-dan-su-dung/thu-thuat-khac/3-cach-nhan-chuot-phai-bang-ban-phim-sieu-don-gian/" target="_blank" class="btn-tip-action"><i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết</a>
+                </div>
+              </div>
+
+              <div class="tip-card card-other">
+                <div class="tip-badge badge-other"><i class="fa-solid fa-file-pdf"></i> PDF</div>
+                <h4>4 phần mềm đọc file PDF nhanh, chính xác nhất</h4>
+                <p>Đánh giá và đề xuất Adobe Acrobat Reader, Foxit Reader, Sumatra PDF và Microsoft Edge nhẹ nhàng, tối ưu mở giáo trình và tài liệu lớn.</p>
+                <div class="tip-card-footer">
+                  <span class="tip-author"><i class="fa-solid fa-user-pen"></i> IT HIU</span>
+                  <a href="https://hiu.vn/huong-dan-su-dung/thu-thuat-khac/4-phan-mem-doc-file-pdf-nhanh-chinh-xac-nhat/" target="_blank" class="btn-tip-action"><i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- TAB 7: VĂN BẢN (Bộ quy tắc thực tế) -->
+      <section id="tab-van-ban" class="tab-pane">
+        <div class="info-block">
+          <h2>Văn bản Nhà nước & Quy định của Trường</h2>
+          <div class="doc-item-box">
+            <h4><i class="fa-solid fa-file-shield"></i> Bộ quy tắc ứng xử trên mạng xã hội (QĐ 874/QĐ-BTTTT)</h4>
+            <p>Ban hành nhằm tạo điều kiện phát triển lành mạnh mạng xã hội, xây dựng môi trường mạng an toàn, văn minh cho cán bộ, giảng viên và sinh viên.</p>
+            <ul class="sub-rule-list">
+              <li><strong>Quy tắc Tôn trọng, tuân thủ pháp luật:</strong> Tuân thủ pháp luật Việt Nam, tôn trọng quyền và lợi ích hợp pháp của tổ chức, cá nhân.</li>
+              <li><strong>Quy tắc Lành mạnh:</strong> Hành vi, ứng xử phù hợp với đạo đức, truyền thống văn hóa.</li>
+              <li><strong>Quy tắc An toàn, bảo mật thông tin:</strong> Tuân thủ các quy định bảo mật tài khoản trường, thông tin nội bộ.</li>
+              <li><strong>Quy tắc Trách nhiệm:</strong> Chịu trách nhiệm về các hành vi, ứng xử trên mạng xã hội.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 8: LIÊN HỆ (Thông tin chính xác 100% từ HIU IT) -->
+      <section id="tab-lien-he" class="tab-pane">
+        <div class="contact-box-grid">
+          <div class="contact-card-info">
+            <h3>Phòng Công nghệ thông tin - Đại học Quốc tế Hồng Bàng</h3>
+            <p><i class="fa-solid fa-location-dot"></i> <strong>Cơ sở Điện Biên Phủ:</strong> Lầu 09 – 215 Điện Biên Phủ, Phường Gia Định (Bình Thạnh), TP.HCM</p>
+            <p><i class="fa-solid fa-location-dot"></i> <strong>Cơ sở Nguyễn Gia Trí:</strong> 36/70 Nguyễn Gia Trí, Phường Thạnh Mỹ Tây (Bình Thạnh), TP.HCM</p>
+            <p><i class="fa-solid fa-phone"></i> <strong>Điện thoại:</strong> 028.7308.3456 – Ext: 3435</p>
+            <p><i class="fa-solid fa-mobile-screen"></i> <strong>Hotline:</strong> 081 7971 901 | 0938.69.2015 - 0964.239.172</p>
+            <p><i class="fa-solid fa-envelope"></i> <strong>Email chính thức:</strong> <code>itoffice@hiu.vn</code></p>
+            <p><i class="fa-brands fa-facebook"></i> <strong>Fanpage:</strong> <a href="https://www.facebook.com/hiu.itoffice" target="_blank">facebook.com/hiu.itoffice</a></p>
+            
+            <div style="margin-top: 20px;">
+              <button class="btn-create-ticket-now" onclick="openTicketForm()">
+                <i class="fa-solid fa-paper-plane"></i> Gửi phiếu yêu cầu hỗ trợ IT (Ticket)
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER SECTION -->
+  <footer class="main-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo">
+          <div class="logo-symbol small">H</div>
+          <div>
+            <div class="uni-name-f">HONGBANG</div>
+            <div class="uni-sub-f">INTERNATIONAL UNIVERSITY</div>
+          </div>
+        </div>
+        <h4 class="footer-heading">Giới thiệu</h4>
+        <ul class="footer-links">
+          <li><a href="https://hiu.vn/gioi-thieu/">Về chúng tôi</a></li>
+          <li><a href="#">Hội đồng trường</a></li>
+          <li><a href="#">Ban Giám Hiệu</a></li>
+          <li><a href="https://hiu.vn/phong/phong-cong-nghe-thong-tin/">Phòng Công nghệ thông tin</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Học tập tại HIU</h4>
+        <ul class="footer-links">
+          <li><a href="https://student.hiu.vn" target="_blank">Cổng thông tin sinh viên</a></li>
+          <li><a href="https://lecturer.hiu.vn" target="_blank">Cổng thông tin giảng viên</a></li>
+          <li><a href="https://elearning.hiu.vn" target="_blank">Hệ thống E-learning</a></li>
+          <li><a href="#">Chương trình Đào tạo</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Cuộc sống tại HIU</h4>
+        <ul class="footer-links">
+          <li><a href="https://hiu.vn/cuoc-song-tai-hiu/trai-nghiem-sinh-vien/">Trải nghiệm sinh viên</a></li>
+          <li><a href="https://job.hiu.vn/">Việc làm Sinh viên</a></li>
+          <li><a href="https://hiu.vn/cuoc-song-tai-hiu/cau-lac-bo-sinh-vien/">Câu lạc bộ Sinh viên</a></li>
+          <li><a href="#">Đoàn thanh niên – Hội sinh viên</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Tuyển sinh</h4>
+        <ul class="footer-links">
+          <li><a href="#">Kỳ thi đánh giá năng lực</a></li>
+          <li><a href="#">Thời gian đăng ký nguyện vọng</a></li>
+          <li><a href="#">Phương thức xét tuyển đại học</a></li>
+          <li><a href="#">Đăng ký nhập học trực tuyến</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <div class="container copyright">
+        © 2026 Trường Đại học Quốc tế Hồng Bàng (HIU) - Phòng Công nghệ thông tin (IT Office).
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTTOM FIXED PROMO BAR -->
+  <div class="bottom-promo-bar" id="promoBar">
+    <div class="container promo-inner">
+      <div class="promo-text">
+        <i class="fa-solid fa-bullhorn"></i>
+        <span>ĐĂNG KÝ XÉT TUYỂN ĐẠI HỌC 2026</span>
+      </div>
+      <div class="promo-actions">
+        <button class="btn-register" onclick="window.open('https://tuyensinh.hiu.vn', '_blank')">ĐĂNG KÝ</button>
+        <button class="btn-close-promo" id="closePromo" title="Đóng">&times;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP MODALS FOR DETAILED HIU GUIDES -->
+  <div class="modal-overlay" id="modalOverlay">
+    <!-- Student Detailed Modal (Tất cả bài viết thực tế từ HIU) -->
+    <div class="modal-card" id="student-modal">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-user-graduate"></i> Hướng Dẫn Sử Dụng Dành Cho Sinh Viên (HIU IT)</h3>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <a href="https://student.hiu.vn" target="_blank" class="guide-item">
+          <i class="fa-brands fa-microsoft"></i>
+          <div>
+            <strong>1. Xem mật khẩu & Đăng nhập Office 365</strong>
+            <p>Vào student.hiu.vn -> Thông tin chung -> Thông tin sinh viên.</p>
+          </div>
+          <button class="btn-sm"><i class="fa-solid fa-arrow-right"></i></button>
+        </a>
+        <a href="https://hiu.vn/huong-dan-su-dung/xac-thuc-2-buoc-qua-ung-dung-microsoft-authenticator/" target="_blank" class="guide-item">
+          <i class="fa-solid fa-shield-halved"></i>
+          <div>
+            <strong>2. Xác thực 2 bước qua Microsoft Authenticator</strong>
+            <p>Bảo mật tài khoản Office 365 và cập nhật SĐT khi chuyển máy mới.</p>
+          </div>
+          <button class="btn-sm"><i class="fa-solid fa-arrow-right"></i></button>
+        </a>
+        <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-dang-nhap-doi-mat-khau-va-xem-tin-tuc-thong-bao-nhac-nho/" target="_blank" class="guide-item">
+          <i class="fa-solid fa-key"></i>
+          <div>
+            <strong>3. Reset mật khẩu Cổng thông tin sinh viên (student.hiu.vn)</strong>
+            <p>Liên hệ Thầy/Cô Thư ký Khoa để được cấp lại mật khẩu.</p>
+          </div>
+          <button class="btn-sm"><i class="fa-solid fa-arrow-right"></i></button>
+        </a>
+        <a href="https://elearning.hiu.vn" target="_blank" class="guide-item">
+          <i class="fa-solid fa-laptop-code"></i>
+          <div>
+            <strong>4. Cổng học tập trực tuyến E-learning (elearning.hiu.vn)</strong>
+            <p>Đăng nhập tài khoản Microsoft trường cấp, nộp bài & thi trực tuyến.</p>
+          </div>
+          <button class="btn-sm"><i class="fa-solid fa-arrow-right"></i></button>
+        </a>
+        <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-dang-ky-hoc-phan/" target="_blank" class="guide-item">
+          <i class="fa-solid fa-calendar-check"></i>
+          <div>
+            <strong>5. Đăng ký học phần & Khôi phục học phần hủy</strong>
+            <p>Quy trình đăng ký tín chỉ các đợt trên cổng student.hiu.vn.</p>
+          </div>
+          <button class="btn-sm"><i class="fa-solid fa-arrow-right"></i></button>
+        </a>
+        <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-danh-cho-sinh-vien/" target="_blank" class="guide-item">
+          <i class="fa-solid fa-file-circle-check"></i>
+          <div>
+            <strong>6. Phần mềm chống đạo văn Turnitin</strong>
+            <p>Dành cho sinh viên kiểm tra trùng lặp khóa luận và tiểu luận.</p>
+          </div>
+          <button class="btn-sm"><i class="fa-solid fa-arrow-right"></i></button>
+        </a>
+      </div>
+    </div>
+
+    <!-- Faculty Detailed Modal (Tất cả bài viết thực tế cho Giảng viên) -->
+    <div class="modal-card" id="faculty-modal">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-chalkboard-user"></i> Hướng Dẫn Sử Dụng Dành Cho Giảng Viên (HIU IT)</h3>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-giang-vien-dang-ky-nghi-dang-ky-day-bu/" target="_blank" class="guide-item">
+          <i class="fa-solid fa-calendar-days"></i>
+          <div>
+            <strong>1. Báo nghỉ, Báo bù & Đề xuất dạy thay</strong>
+            <p>Thao tác trên cổng thông tin giảng viên lecturer.hiu.vn.</p>
+          </div>
+          <button class="btn-sm"><i class="fa-solid fa-arrow-right"></i></button>
+        </a>
+        <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-giang-vien-diem-danh-sinh-vien/" target="_blank" class="guide-item">
+          <i class="fa-solid fa-clipboard-user"></i>
+          <div>
+            <strong>2. Điểm danh sinh viên & Sổ tay giảng dạy lớp học phần</strong>
+            <p>Quản lý chuyên cần, sổ tay cố vấn học tập trên hệ thống.</p>
+          </div>
+          <button class="btn-sm"><i class="fa-solid fa-arrow-right"></i></button>
+        </a>
+        <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-giang-vien-tao-lop-hoc-ao-tren-elearing/" target="_blank" class="guide-item">
+          <i class="fa-solid fa-video"></i>
+          <div>
+            <strong>3. Tạo lớp học ảo & Mã Code trên E-learning & MS Teams</strong>
+            <p>Kết nối lớp học trực tuyến, chia sẻ bài giảng, kiểm tra chấm điểm.</p>
+          </div>
+          <button class="btn-sm"><i class="fa-solid fa-arrow-right"></i></button>
+        </a>
+        <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-giang-vien-su-dung-ung-dung-oneuni/" target="_blank" class="guide-item">
+          <i class="fa-solid fa-mobile-screen-button"></i>
+          <div>
+            <strong>4. Ứng dụng OneUni dành cho Giảng viên</strong>
+            <p>Tra cứu lịch dạy, điểm danh và thông báo đào tạo trên điện thoại.</p>
+          </div>
+          <button class="btn-sm"><i class="fa-solid fa-arrow-right"></i></button>
+        </a>
+        <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-dat-lai-mat-khau-dang-nhap-cong-thong-tin-giang-vien/" target="_blank" class="guide-item">
+          <i class="fa-solid fa-key"></i>
+          <div>
+            <strong>5. Đặt lại mật khẩu Cổng Giảng viên & Cổng NCKH</strong>
+            <p>Hệ thống quản lý nghiên cứu khoa học và tính giờ vượt chuẩn.</p>
+          </div>
+          <button class="btn-sm"><i class="fa-solid fa-arrow-right"></i></button>
+        </a>
+        <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-danh-cho-giang-vien/" target="_blank" class="guide-item">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <div>
+            <strong>6. Xem toàn bộ Cổng Hướng Dẫn Dành Cho Giảng Viên (hiu.vn)</strong>
+            <p>Trang tổng hợp đầy đủ hướng dẫn, quy trình và tài liệu cho Thầy/Cô.</p>
+          </div>
+          <button class="btn-sm"><i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- THIẾT KẾ MỚI: CHATBOX AI ĐẶC TRÙNG CHO PHÒNG CNTT HIU -->
+  <!-- ============================================================== -->
+  <div class="ai-chat-widget" id="aiChatWidget">
+    <!-- Floating Launcher Button -->
+    <button class="chat-launcher" id="chatLauncher" title="Trợ lý AI Phòng CNTT HIU" onclick="toggleChatWindow()">
+      <div class="launcher-icon">
+        <i class="fa-solid fa-headset"></i>
+      </div>
+      <div class="launcher-pulse"></div>
+      <div class="launcher-content">
+        <span class="launcher-label">Hỏi IT Office</span>
+        <span class="launcher-sub">Giải đáp kỹ thuật 24/7</span>
+      </div>
+      <span class="online-indicator"></span>
+    </button>
+
+    <!-- Chatbox Window -->
+    <div class="chat-window role-selection-mode" id="chatWindow">
+      <!-- Window Header -->
+      <div class="chat-header">
+        <div class="header-bot-info">
+          <div class="bot-avatar">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <div class="bot-status-text">
+            <h4>Phòng CNTT <span id="headerRoleBadge"></span></h4>
+            <p><span class="dot-online"></span> Trực tuyến - Phòng CNTT ĐH QT Hồng Bàng</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="btn-header-action" id="ticketModalBtn" title="Gửi phiếu yêu cầu kỹ thuật (Ticket)">
+            <i class="fa-solid fa-ticket"></i>
+          </button>
+          <button class="btn-header-action" id="clearChatBtn" title="Làm mới đoạn chat">
+            <i class="fa-solid fa-rotate-right"></i>
+          </button>
+          <button class="btn-header-action" id="closeChatBtn" title="Thu nhỏ" onclick="closeChat()">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+      <!-- Quick Prompt Suggestions Bar with Scroll Buttons -->
+      <div class="scrollable-container-wrapper chips-wrapper">
+        <button type="button" class="btn-scroll-nav btn-scroll-left" id="chipsScrollLeft" title="Cuộn sang trái" onclick="scrollContainer('chipsContainer', -200)">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <div class="chat-chips-container" id="chipsContainer">
+          <!-- Injected via JS based on role -->
+        </div>
+        <button type="button" class="btn-scroll-nav btn-scroll-right" id="chipsScrollRight" title="Cuộn sang phải" onclick="scrollContainer('chipsContainer', 200)">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <!-- Chat Messages Container -->
+      <div class="chat-body" id="chatBody">
+        <!-- Initial Welcome Message with Interactive Role Selection from AI -->
+        <div class="message-row bot-row welcome-role-row">
+          <div class="msg-avatar"><i class="fa-solid fa-robot"></i></div>
+          <div class="msg-bubble bot-bubble">
+            <p>👋 <strong>Xin chào! Tôi là Trợ lý AI Phòng Công nghệ thông tin HIU.</strong></p>
+            <p>Để tôi có thể tự động áp dụng <strong>tất cả câu trả lời, tài liệu và đường dẫn hướng dẫn chuẩn xác nhất</strong> cho bạn, xin vui lòng cho biết:</p>
+            
+            <div class="role-selection-box">
+              <p class="role-title"><i class="fa-solid fa-circle-question"></i> <strong>Bạn là Giảng viên hay Sinh viên?</strong></p>
+              <div class="role-btn-grid">
+                <button type="button" class="btn-select-role btn-role-student" onclick="setUserRole('student')">
+                  <div class="role-icon-box"><i class="fa-solid fa-graduation-cap"></i></div>
+                  <div class="role-desc-text">
+                    <strong>🎓 Tôi là Sinh viên</strong>
+                    <small>Mật khẩu Office 365, student.hiu.vn, học phí, đăng ký môn, E-learning</small>
+                  </div>
+                </button>
+                <button type="button" class="btn-select-role btn-role-faculty" onclick="setUserRole('faculty')">
+                  <div class="role-icon-box"><i class="fa-solid fa-chalkboard-user"></i></div>
+                  <div class="role-desc-text">
+                    <strong>👨‍🏫 Tôi là Giảng viên</strong>
+                    <small>Lịch giảng dạy, lecturer.hiu.vn, báo nghỉ/bù, điểm danh, vượt giờ, Teams</small>
+                  </div>
+                </button>
+              </div>
+            </div>
+            
+            <span class="msg-time" id="welcomeTime">Vừa xong</span>
+          </div>
+        </div>
+      </div>
+      <!-- Quick IT Action Bar with Scroll Buttons -->
+      <div class="scrollable-container-wrapper quick-actions-wrapper">
+        <button type="button" class="btn-scroll-nav btn-scroll-left" id="actionsScrollLeft" title="Cuộn sang trái" onclick="scrollContainer('quickActionsContainer', -160)">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <div class="chat-quick-actions" id="quickActionsContainer">
+          <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-danh-cho-sinh-vien/" target="_blank" class="action-pill"><i class="fa-solid fa-graduation-cap"></i> HD Sinh viên</a>
+          <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-danh-cho-giang-vien/" target="_blank" class="action-pill"><i class="fa-solid fa-chalkboard-user"></i> HD Giảng viên</a>
+          <a href="https://student.hiu.vn" target="_blank" class="action-pill"><i class="fa-solid fa-globe"></i> student.hiu.vn</a>
+          <a href="https://lecturer.hiu.vn" target="_blank" class="action-pill"><i class="fa-solid fa-globe"></i> lecturer.hiu.vn</a>
+          <a href="mailto:itoffice@hiu.vn" class="action-pill"><i class="fa-solid fa-envelope"></i> itoffice@hiu.vn</a>
+          <button type="button" class="action-pill ticket-pill" onclick="openTicketForm()"><i class="fa-solid fa-ticket"></i> Tạo Ticket</button>
+        </div>
+        <button type="button" class="btn-scroll-nav btn-scroll-right" id="actionsScrollRight" title="Cuộn sang phải" onclick="scrollContainer('quickActionsContainer', 160)">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <!-- Chat Input Area -->
+      <div class="chat-footer">
+        <form id="chatForm" class="chat-input-wrapper">
+          <input 
+            type="text" 
+            id="chatInput" 
+            placeholder="Hỏi về Office 365, pass student, Teams, OneUni..." 
+            autocomplete="off"
+            required
+          >
+          <button type="submit" id="sendBtn" class="btn-send" title="Gửi câu hỏi">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+        <div class="chat-powered">
+          <span>Phòng Công nghệ thông tin HIU | Hotline: 028.7308.3456 (ext 3435)</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- IT TICKET MODAL (Biểu mẫu tiếp nhận hỗ trợ CNTT HIU chuẩn hóa) -->
+  <div class="modal-overlay" id="ticketModal">
+    <div class="modal-card modal-ticket-expanded">
+      <div class="modal-header">
+        <div class="modal-header-title">
+          <i class="fa-solid fa-receipt"></i>
+          <div>
+            <h3>Phiếu Tiếp Nhận Hỗ Trợ Công Nghệ Thông Tin - HIU</h3>
+            <span class="modal-subtext">Hệ thống tiếp nhận & xử lý yêu cầu kỹ thuật trực tuyến (IT Helpdesk)</span>
+          </div>
+        </div>
+        <button class="modal-close" onclick="closeTicketModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <!-- Khung thông báo lưu ý phản hồi chính thức từ HIU -->
+        <div class="onboard-notice-box">
+          <div class="notice-header">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>Lưu ý tiếp nhận & phản hồi</span>
+          </div>
+          <p>Kết quả xử lý sự cố sẽ <strong>phản hồi qua cổng thông tin sinh viên / email sau 06g</strong> kể từ lúc bạn gửi phiếu. Bạn đăng nhập vào mục <strong>Thông báo nhắc nhở</strong> để theo dõi kết quả.</p>
+          <div class="notice-contacts">
+            <div><i class="fa-solid fa-location-dot"></i> <strong>Điện Biên Phủ:</strong> Lầu 09 (Phòng 9.9) - 215 Điện Biên Phủ</div>
+            <div><i class="fa-solid fa-location-dot"></i> <strong>Nguyễn Gia Trí:</strong> 36/70 Nguyễn Gia Trí</div>
+            <div><i class="fa-solid fa-envelope"></i> <strong>Email:</strong> itoffice@hiu.vn</div>
+            <div><i class="fa-solid fa-phone"></i> <strong>Hotline:</strong> 0817.971.901 (Zalo) | <strong>ĐT:</strong> 028.7308.3456 – ext: 3435</div>
+          </div>
+        </div>
+
+        <!-- Khung hiển thị thông báo lỗi kiểm tra điều kiện nhập liệu -->
+        <div class="form-error-alert" id="ticketFormErrorAlert" style="display: none;"></div>
+
+        <form id="itTicketForm" autocomplete="off" onsubmit="handleTicketSubmit(event)">
+          <!-- Họ và tên -->
+          <div class="form-group">
+            <label for="ticketFullName">Họ và Tên sinh viên <span class="required-star">*</span>:</label>
+            <input type="text" id="ticketFullName" required placeholder="Nhập đầy đủ Họ và tên (VD: Nguyễn Văn An hoặc John Smith)" autocomplete="new-password" data-lpignore="true">
+          </div>
+
+          <!-- Hàng 2 cột: MSSV và Ngành - Lớp -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ticketStudentId">Mã số sinh viên (MSSV) <span class="required-star">*</span>:</label>
+              <input type="text" id="ticketStudentId" required placeholder="Nhập 10 chữ số (VD: 2211004567)" maxlength="10" minlength="10" pattern="[0-9]{10}" inputmode="numeric" autocomplete="new-password" data-lpignore="true">
+            </div>
+            <div class="form-group">
+              <label for="ticketMajorClass">Sinh viên học ngành - lớp <span class="required-star">*</span>:</label>
+              <input type="text" id="ticketMajorClass" required placeholder="Ví dụ: YHCT - KY26QĐV-YC4" autocomplete="new-password" data-lpignore="true">
+            </div>
+          </div>
+
+          <!-- Hàng 2 cột: Email trường và Email cá nhân -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ticketStudentEmail">Email sinh viên (@student.hiu.vn) <span class="required-star">*</span>:</label>
+              <input type="text" inputmode="email" id="ticketStudentEmail" required placeholder="Ví dụ: 2211004567@student.hiu.vn" autocapitalize="none" spellcheck="false" autocomplete="new-password" data-lpignore="true">
+            </div>
+            <div class="form-group">
+              <label for="ticketPersonalEmail">Email cá nhân nhận thông tin (ví dụ: abc@gmail.com) <span class="required-star">*</span>:</label>
+              <input type="text" inputmode="email" id="ticketPersonalEmail" required placeholder="Ví dụ: nguyenvanan@gmail.com (Không nhập @student.hiu.vn)" autocapitalize="none" spellcheck="false" autocomplete="new-password" data-lpignore="true">
+            </div>
+          </div>
+
+          <!-- Số điện thoại -->
+          <div class="form-group">
+            <label for="ticketPhone">Số điện thoại <span class="required-star">*</span>:</label>
+            <input type="text" inputmode="tel" id="ticketPhone" required placeholder="Ví dụ: 0938692015" autocomplete="new-password" data-lpignore="true">
+          </div>
+
+          <!-- Bạn đang gặp vấn đề gì? (Theo dự án Xây Dựng Website Trường HIU) -->
+          <div class="form-group">
+            <label for="ticketCategory">Bạn đang gặp vấn đề gì? <span class="required-star">*</span>:</label>
+            <select id="ticketCategory" required>
+              <option value="Gặp sự cố truy cập student.hiu.vn / OneUni">Gặp sự cố truy cập student.hiu.vn / OneUni</option>
+              <option value="Quên mật khẩu đăng nhập Office 365">Quên mật khẩu đăng nhập Office 365</option>
+              <option value="Vấn đề ứng dụng xác thực (Authenticator) / đổi thiết bị">Vấn đề ứng dụng xác thực (Authenticator) / đổi thiết bị</option>
+              <option value="Sự cố sử dụng Microsoft Teams">Sự cố sử dụng Microsoft Teams</option>
+            </select>
+          </div>
+
+          <!-- Mô tả chi tiết -->
+          <div class="form-group">
+            <label for="ticketDescription">Mô tả chi tiết sự cố:</label>
+            <textarea id="ticketDescription" rows="3" placeholder="Vui lòng mô tả cụ thể sự cố gặp phải hoặc đính kèm mã môn học, tên bài tập..."></textarea>
+          </div>
+
+          <!-- Đính kèm hình ảnh hoặc video sự cố (Tính năng nổi bật từ dự án Xây Dựng Website Trường HIU) -->
+          <div class="form-group">
+            <label>Đính kèm hình ảnh hoặc video sự cố (không bắt buộc):</label>
+            <div class="ticket-media-uploader">
+              <button type="button" class="btn-attach-media" onclick="document.getElementById('ticketMediaFile').click()">
+                <i class="fa-solid fa-paperclip"></i> Chọn hình ảnh / video đính kèm
+              </button>
+              <input type="file" id="ticketMediaFile" accept="image/*,video/*" multiple style="display: none;" onchange="handleTicketMediaSelect(event)">
+              <span class="media-hint-text">Hỗ trợ định dạng ảnh (JPG, PNG, GIF) và video (MP4, MOV, WEBM)</span>
+            </div>
+            
+            <!-- Khung xem trước hình ảnh / video -->
+            <div class="image-preview-bar" id="ticketMediaPreviewBar" style="display: none; margin-top: 8px;">
+              <div class="preview-thumbs-container" id="ticketMediaThumbs"></div>
+              <div class="preview-info">
+                <span class="preview-filename" id="ticketMediaCountText">0 tệp đính kèm</span>
+                <div class="preview-actions">
+                  <button type="button" class="btn-clear-all-images" onclick="clearTicketAttachedMedia()" title="Gỡ tất cả tệp">
+                    <i class="fa-solid fa-trash-can"></i> Xoá hết
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-form-actions">
+            <button type="button" class="btn-cancel" onclick="closeTicketModal()">Hủy</button>
+            <button type="submit" class="btn-submit-ticket">
+              <i class="fa-solid fa-paper-plane"></i> Gửi phiếu tiếp nhận hỗ trợ
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+<!-- Lightbox phóng to ảnh hoặc phát video đính kèm nếu sinh viên bấm xem -->
+  <div id="imageLightbox" class="image-lightbox-modal" style="display: none;" onclick="closeMediaLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img id="imageLightboxImg" src="" alt="Ảnh phóng to" onclick="event.stopPropagation()" style="display: none;">
+    <video id="mediaLightboxVideo" src="" controls autoplay onclick="event.stopPropagation()" style="display: none; max-width: 90%; max-height: 85vh; border-radius: 10px;"></video>
+  </div>
+
+  <script src="db.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
