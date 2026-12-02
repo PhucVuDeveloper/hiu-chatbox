@@ -425,8 +425,7 @@ const HIU_KNOWLEDGE_BASE = [
     Chào bạn! Toàn bộ sinh viên Trường Đại học Quốc tế Hồng Bàng (HIU) đều được Nhà trường cấp miễn phí tài khoản Microsoft Office 365 bản quyền chính hãng trong suốt thời gian học tập:<br><br>
 • <strong>1. Quyền lợi bản quyền Office 365 dành cho sinh viên HIU:</strong><br>
   - Sử dụng trọn bộ ứng dụng văn phòng: <strong>Word, Excel, PowerPoint, OneNote, Outlook, Microsoft Teams</strong>...<br>
-  - Được phép <strong>cài đặt bản quyền trên tối đa 05 thiết bị cá nhân</strong> (Máy tính để bàn PC, Laptop, Máy tính bảng, Điện thoại).<br>
-  - Tặng kèm <strong>1.000 GB (1 TB) dung lượng lưu trữ đám mây OneDrive</strong> tốc độ cao.<br><br>
+  - Được phép <strong>cài đặt bản quyền trên tối đa 05 thiết bị cá nhân</strong> (Máy tính để bàn PC, Laptop, Máy tính bảng, Điện thoại).<br><br>
 • <strong>2. Thông tin đăng nhập tài khoản:</strong><br>
   - <strong>Tên đăng nhập (Email sinh viên):</strong> Dạng <code>[MSSV]@hiu.vn</code> hoặc email trường cấp.<br>
   - <strong>Mật khẩu khởi tạo:</strong> Bạn đăng nhập vào <a href="https://student.hiu.vn" target="_blank">student.hiu.vn</a> ➔ Chọn menu <strong>"Thông tin chung"</strong> ➔ chọn <strong>"Thông tin sinh viên"</strong> để xem mật khẩu Office 365.<br><br>
@@ -798,7 +797,6 @@ Khi các bạn sinh viên bị quên hoặc mất mật khẩu đăng nhập tr�
 • <strong>1. Quyền lợi & Tiện ích bản quyền dành cho Quý Thầy/Cô:</strong><br>
   - <strong>Tên đăng nhập (Email công vụ):</strong> Dạng <code>ten.ho@hiu.vn</code> (hoặc mã định danh CBGV theo quyết định tiếp nhận công tác).<br>
   - <strong>Bản quyền trọn gói:</strong> Miễn phí cài đặt bộ ứng dụng Microsoft Office 365 (Word, Excel, PowerPoint, Outlook, Teams...) trên tối đa <strong>05 thiết bị cá nhân</strong> (Máy tính để bàn, Laptop, Tablet, Điện thoại).<br>
-  - <strong>Lưu trữ đám mây:</strong> <strong>1.000 GB (1 TB) dung lượng OneDrive</strong> tốc độ cao, hỗ trợ lưu trữ giáo trình, bài giảng và tài liệu học phần bảo mật tuyệt đối.<br>
   - <strong>Tích hợp giảng dạy:</strong> Dùng tài khoản Office 365 để đăng nhập hệ thống giảng dạy trực tuyến <a href="https://elearning.hiu.vn" target="_blank">elearning.hiu.vn</a> và giảng dạy qua <strong>Microsoft Teams</strong>.<br><br>
 • <strong>2. Hướng dẫn Đăng nhập & Đổi mật khẩu Office 365 định kỳ:</strong><br>
   - <em>Bước 1:</em> Quý Thầy/Cô truy cập cổng Microsoft: <a href="https://portal.office.com" target="_blank">https://portal.office.com</a> hoặc <a href="https://office.com" target="_blank">https://office.com</a>.<br>
