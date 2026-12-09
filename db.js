@@ -1,91 +1,64 @@
 /**
- * HIUDatabase - Hệ thống Cơ sở dữ liệu quản lý Phiếu tiếp nhận hỗ trợ HIU
- * Sử dụng IndexedDB với cơ chế đồng bộ dự phòng LocalStorage (Dual-layer persistence).
- * Cung cấp đầy đủ các thao tác: Khởi tạo, Ghi nhận phiếu, Xoá phiếu, Truy vấn phiếu, Xuất dữ liệu.
+ * HIUDatabase - Hệ thống lưu trữ tạm Phiếu tiếp nhận hỗ trợ HIU (Chế độ Bảo vệ Máy công cộng)
+ * ==========================================================================================
+ * - Sử dụng 100% sessionStorage (kèm bộ nhớ đệm RAM trong phiên), KHÔNG ghi dữ liệu cá nhân
+ *   vào LocalStorage hay IndexedDB lâu dài.
+ * - Tự động xóa sạch toàn bộ dữ liệu phiếu ngay khi sinh viên / giảng viên đóng tab trình duyệt.
+ * - Chủ động dọn dẹp dữ liệu tồn dư cũ trong LocalStorage / IndexedDB (nếu có) khi khởi chạy.
  */
 
 (function(window) {
   'use strict';
 
-  const DB_NAME = 'HIU_Support_DB';
-  const DB_VERSION = 1;
-  const STORE_NAME = 'support_tickets';
-  const LOCAL_STORAGE_KEY = 'hiu_support_tickets';
+  const LEGACY_DB_NAME = 'HIU_Support_DB';
+  const LEGACY_LOCAL_STORAGE_KEY = 'hiu_support_tickets';
+  const SESSION_STORAGE_KEY = 'hiu_support_tickets_session';
 
   class TicketDatabase {
     constructor() {
-      this.db = null;
-      this.isIndexedDBReady = false;
+      this.storageMode = 'sessionStorage';
+      this.memoryStore = [];
       this.listeners = {};
       this._initPromise = this.init();
     }
 
     /**
-     * Khởi tạo IndexedDB và đồng bộ dữ liệu ban đầu
+     * Khởi tạo bộ nhớ phiên (sessionStorage) và chủ động dọn sạch dữ liệu lưu trữ lâu dài cũ
      */
     async init() {
-      if (!('indexedDB' in window)) {
-        console.warn('[HIUDatabase] Trình duyệt không hỗ trợ IndexedDB. Sử dụng LocalStorage.');
-        this.isIndexedDBReady = false;
-        return null;
+      this._cleanupLegacyPersistentStorage();
+
+      // Nạp dữ liệu đang có trong phiên tab hiện tại (nếu người dùng chỉ F5 reload trang)
+      this.memoryStore = this._getFromSessionStorage();
+      console.log('[HIUDatabase] Chế độ Bảo vệ máy công cộng (sessionStorage) đã kích hoạt. Dữ liệu sẽ tự xóa khi đóng tab.');
+      return this;
+    }
+
+    /**
+     * Dọn sạch mọi dữ liệu cá nhân tồn dư trong LocalStorage và IndexedDB từ phiên bản cũ
+     */
+    _cleanupLegacyPersistentStorage() {
+      try {
+        if (window.localStorage && window.localStorage.getItem(LEGACY_LOCAL_STORAGE_KEY) !== null) {
+          window.localStorage.removeItem(LEGACY_LOCAL_STORAGE_KEY);
+          console.log('[HIUDatabase] Đã xóa dữ liệu phiếu cũ trong LocalStorage.');
+        }
+      } catch (e) {
+        // Bỏ qua nếu trình duyệt chặn quyền truy cập storage
       }
 
-      return new Promise((resolve) => {
-        let isSettled = false;
-        const settle = (res) => {
-          if (!isSettled) {
-            isSettled = true;
-            resolve(res);
-          }
-        };
-
-        const timeout = setTimeout(() => {
-          console.warn('[HIUDatabase] Quá thời gian mở IndexedDB. Tiếp tục với LocalStorage.');
-          settle(null);
-        }, 1500);
-
-        try {
-          const request = window.indexedDB.open(DB_NAME, DB_VERSION);
-
-          request.onupgradeneeded = (event) => {
-            const db = event.target.result;
-            if (!db.objectStoreNames.contains(STORE_NAME)) {
-              const store = db.createObjectStore(STORE_NAME, { keyPath: 'ticketId' });
-              store.createIndex('studentId', 'studentId', { unique: false });
-              store.createIndex('createdAt', 'createdAt', { unique: false });
-              store.createIndex('status', 'status', { unique: false });
-              store.createIndex('issueType', 'issueType', { unique: false });
-            }
+      try {
+        if ('indexedDB' in window && typeof window.indexedDB.deleteDatabase === 'function') {
+          const req = window.indexedDB.deleteDatabase(LEGACY_DB_NAME);
+          req.onsuccess = () => {
+            console.log('[HIUDatabase] Đã dọn dẹp IndexedDB cũ (nếu có):', LEGACY_DB_NAME);
           };
-
-          request.onsuccess = (event) => {
-            clearTimeout(timeout);
-            this.db = event.target.result;
-            this.isIndexedDBReady = true;
-            console.log('[HIUDatabase] Kết nối IndexedDB thành công:', DB_NAME);
-            this._syncFromLocalStorageToIndexedDB();
-            settle(this.db);
-          };
-
-          request.onerror = (event) => {
-            clearTimeout(timeout);
-            console.warn('[HIUDatabase] Lỗi mở IndexedDB:', event.target.error);
-            this.isIndexedDBReady = false;
-            settle(null);
-          };
-
-          request.onblocked = () => {
-            clearTimeout(timeout);
-            console.warn('[HIUDatabase] IndexedDB bị blocked.');
-            settle(null);
-          };
-        } catch (e) {
-          clearTimeout(timeout);
-          console.warn('[HIUDatabase] Ngoại lệ khi mở IndexedDB:', e);
-          this.isIndexedDBReady = false;
-          settle(null);
+          req.onerror = () => {};
+          req.onblocked = () => {};
         }
-      });
+      } catch (e) {
+        // Bỏ qua nếu IndexedDB bị vô hiệu hóa
+      }
     }
 
     /**
@@ -99,12 +72,12 @@
     }
 
     // ==============================================================
-    // 1. GHI NHẬN PHIẾU VÀO CƠ SỞ DỮ LIỆU (RECORD / SAVE TICKET)
+    // 1. GHI NHẬN PHIẾU VÀO BỘ NHỚ PHIÊN (RECORD / SAVE TICKET)
     // ==============================================================
     /**
-     * Ghi nhận phiếu mới hoặc cập nhật phiếu đã tồn tại
+     * Ghi nhận phiếu mới hoặc cập nhật phiếu đã tồn tại trong phiên hiện tại
      * @param {Object} ticket Thông tin phiếu tiếp nhận hỗ trợ
-     * @returns {Promise<Object>} Phiếu đã được lưu
+     * @returns {Promise<Object>} Phiếu đã được lưu tạm
      */
     async recordTicket(ticket) {
       await this.ready();
@@ -113,7 +86,6 @@
         throw new Error('[HIUDatabase] Dữ liệu phiếu không hợp lệ (thiếu ticketId).');
       }
 
-      // Đảm bảo các trường tiêu chuẩn
       const standardizedTicket = {
         ticketId: ticket.ticketId,
         fullName: ticket.fullName || '',
@@ -139,30 +111,17 @@
         timestamp: ticket.timestamp || Date.now()
       };
 
-      // 1. Lưu vào LocalStorage (lớp dự phòng tức thì)
-      this._saveToLocalStorage(standardizedTicket);
-
-      // 2. Lưu vào IndexedDB
-      if (this.isIndexedDBReady && this.db) {
-        await new Promise((resolve, reject) => {
-          try {
-            const tx = this.db.transaction([STORE_NAME], 'readwrite');
-            const store = tx.objectStore(STORE_NAME);
-            const req = store.put(standardizedTicket);
-
-            req.onsuccess = () => resolve(standardizedTicket);
-            req.onerror = (err) => {
-              console.warn('[HIUDatabase] Lỗi khi lưu vào IndexedDB:', err);
-              resolve(standardizedTicket); // Vẫn resolve vì đã lưu vào LocalStorage
-            };
-          } catch (err) {
-            console.warn('[HIUDatabase] Ngoại lệ khi ghi IndexedDB:', err);
-            resolve(standardizedTicket);
-          }
-        });
+      // Cập nhật bộ nhớ RAM trong phiên
+      const idx = this.memoryStore.findIndex(t => t.ticketId === standardizedTicket.ticketId);
+      if (idx >= 0) {
+        this.memoryStore[idx] = standardizedTicket;
+      } else {
+        this.memoryStore.unshift(standardizedTicket);
       }
 
-      // Phát sự kiện cập nhật
+      // Lưu tạm vào sessionStorage (tự động xóa sạch khi đóng tab)
+      this._saveToSessionStorage(this.memoryStore);
+
       this._emit('ticket:recorded', standardizedTicket);
       return standardizedTicket;
     }
@@ -190,11 +149,11 @@
     }
 
     // ==============================================================
-    // 2. XOÁ PHIẾU KHỎI CƠ SỞ DỮ LIỆU (DELETE TICKET)
+    // 2. XOÁ PHIẾU KHỎI BỘ NHỚ PHIÊN (DELETE TICKET)
     // ==============================================================
     /**
-     * Xoá phiếu hỗ trợ vĩnh viễn khỏi cả IndexedDB và LocalStorage
-     * @param {string} ticketId Mã phiếu cần xoá (VD: "HIU-IT-123456")
+     * Xoá phiếu hỗ trợ khỏi sessionStorage và RAM
+     * @param {string} ticketId Mã phiếu cần xoá
      * @returns {Promise<boolean>} true nếu xoá thành công
      */
     async deleteTicket(ticketId) {
@@ -205,69 +164,26 @@
         return false;
       }
 
-      // 1. Xoá khỏi LocalStorage
-      const localSuccess = this._deleteFromLocalStorage(ticketId);
+      const prevLen = this.memoryStore.length;
+      this.memoryStore = this.memoryStore.filter(t => t.ticketId !== ticketId);
+      this._saveToSessionStorage(this.memoryStore);
 
-      // 2. Xoá khỏi IndexedDB
-      let idbSuccess = false;
-      if (this.isIndexedDBReady && this.db) {
-        idbSuccess = await new Promise((resolve) => {
-          try {
-            const tx = this.db.transaction([STORE_NAME], 'readwrite');
-            const store = tx.objectStore(STORE_NAME);
-            const req = store.delete(ticketId);
-
-            req.onsuccess = () => resolve(true);
-            req.onerror = (err) => {
-              console.warn('[HIUDatabase] Lỗi xoá từ IndexedDB:', err);
-              resolve(false);
-            };
-          } catch (e) {
-            console.warn('[HIUDatabase] Ngoại lệ khi xoá IndexedDB:', e);
-            resolve(false);
-          }
-        });
-      }
-
-      // Phát sự kiện đã xoá phiếu
       this._emit('ticket:deleted', { ticketId: ticketId });
-      console.log('[HIUDatabase] Đã xoá phiếu #' + ticketId + ' khỏi cơ sở dữ liệu.');
-      return localSuccess || idbSuccess;
+      console.log('[HIUDatabase] Đã xoá phiếu #' + ticketId + ' khỏi bộ nhớ phiên.');
+      return this.memoryStore.length < prevLen;
     }
 
     // ==============================================================
-    // 3. TRUY VẤN VÀ LẤY DỮ LIỆU PHIẾU (QUERIES)
+    // 3. TRUY VẤN VÀ LẤY DỮ LIỆU PHIẾU TRONG PHIÊN HIỆN TẠI (QUERIES)
     // ==============================================================
     /**
-     * Lấy toàn bộ danh sách phiếu đã ghi nhận trong cơ sở dữ liệu
-     * Sắp xếp theo thứ tự mới nhất lên đầu
+     * Lấy toàn bộ danh sách phiếu đã ghi nhận trong phiên tab hiện tại
      * @returns {Promise<Array>}
      */
     async getAllTickets() {
       await this.ready();
-
-      if (this.isIndexedDBReady && this.db) {
-        try {
-          const tickets = await new Promise((resolve) => {
-            const tx = this.db.transaction([STORE_NAME], 'readonly');
-            const store = tx.objectStore(STORE_NAME);
-            const req = store.getAll();
-
-            req.onsuccess = () => resolve(req.result || []);
-            req.onerror = () => resolve([]);
-          });
-
-          if (tickets && tickets.length > 0) {
-            // Sắp xếp mới nhất lên đầu
-            return tickets.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-          }
-        } catch (e) {
-          console.warn('[HIUDatabase] Ngoại lệ getAllTickets IndexedDB:', e);
-        }
-      }
-
-      // Fallback về LocalStorage
-      return this._getFromLocalStorage();
+      const list = this.memoryStore.length > 0 ? this.memoryStore : this._getFromSessionStorage();
+      return [...list].sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
     }
 
     /**
@@ -277,24 +193,7 @@
      */
     async getTicket(ticketId) {
       await this.ready();
-
-      if (this.isIndexedDBReady && this.db) {
-        try {
-          const ticket = await new Promise((resolve) => {
-            const tx = this.db.transaction([STORE_NAME], 'readonly');
-            const store = tx.objectStore(STORE_NAME);
-            const req = store.get(ticketId);
-
-            req.onsuccess = () => resolve(req.result || null);
-            req.onerror = () => resolve(null);
-          });
-          if (ticket) return ticket;
-        } catch (e) {
-          console.warn('[HIUDatabase] Ngoại lệ getTicket IndexedDB:', e);
-        }
-      }
-
-      const list = this._getFromLocalStorage();
+      const list = await this.getAllTickets();
       return list.find(t => t.ticketId === ticketId) || null;
     }
 
@@ -311,35 +210,22 @@
     }
 
     /**
-     * Xoá toàn bộ phiếu (reset CSDL)
+     * Xoá toàn bộ phiếu trong phiên hiện tại
      * @returns {Promise<boolean>}
      */
     async clearAllTickets() {
       await this.ready();
+      this.memoryStore = [];
       try {
-        localStorage.removeItem(LOCAL_STORAGE_KEY);
+        window.sessionStorage.removeItem(SESSION_STORAGE_KEY);
       } catch (e) {}
-
-      if (this.isIndexedDBReady && this.db) {
-        await new Promise((resolve) => {
-          try {
-            const tx = this.db.transaction([STORE_NAME], 'readwrite');
-            const store = tx.objectStore(STORE_NAME);
-            const req = store.clear();
-            req.onsuccess = () => resolve(true);
-            req.onerror = () => resolve(false);
-          } catch (e) {
-            resolve(false);
-          }
-        });
-      }
-
+      this._cleanupLegacyPersistentStorage();
       this._emit('database:cleared', {});
       return true;
     }
 
     /**
-     * Đếm tổng số lượng phiếu đang được lưu
+     * Đếm tổng số lượng phiếu đang có trong phiên
      * @returns {Promise<number>}
      */
     async countTickets() {
@@ -348,7 +234,7 @@
     }
 
     /**
-     * Xuất dữ liệu CSDL dưới dạng chuỗi JSON
+     * Xuất dữ liệu phiên dưới dạng chuỗi JSON
      * @returns {Promise<string>}
      */
     async exportJSON() {
@@ -357,11 +243,11 @@
     }
 
     // ==============================================================
-    // 4. CƠ CHẾ ĐỒNG BỘ LOCALSTORAGE
+    // 4. CƠ CHẾ LƯU TRỮ TẠM TRONG SESSIONSTORAGE (TỰ XÓA KHI ĐÓNG TAB)
     // ==============================================================
-    _getFromLocalStorage() {
+    _getFromSessionStorage() {
       try {
-        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        const raw = window.sessionStorage.getItem(SESSION_STORAGE_KEY);
         if (!raw) return [];
         const parsed = JSON.parse(raw);
         return Array.isArray(parsed) ? parsed : [];
@@ -370,48 +256,24 @@
       }
     }
 
-    _saveToLocalStorage(ticket) {
+    _saveToSessionStorage(list) {
       try {
-        const list = this._getFromLocalStorage();
-        const existingIndex = list.findIndex(t => t.ticketId === ticket.ticketId);
-        if (existingIndex >= 0) {
-          list[existingIndex] = ticket;
-        } else {
-          list.unshift(ticket);
+        window.sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {
+        // Nếu phiếu có đính kèm video/ảnh dung lượng lớn vượt quá hạn mức 5MB của sessionStorage,
+        // tự động lưu bản rút gọn (bỏ chuỗi base64 nặng) để không mất thông tin phiếu trong phiên.
+        try {
+          const lightweightList = list.map(t => ({
+            ...t,
+            imageUrl: '',
+            videoUrl: '',
+            images: (t.images || []).map(img => ({ name: img.name || 'Hình ảnh sự cố' })),
+            videos: (t.videos || []).map(vid => ({ name: vid.name || 'Video sự cố' }))
+          }));
+          window.sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(lightweightList));
+        } catch (err) {
+          console.warn('[HIUDatabase] Bộ nhớ sessionStorage đầy, dữ liệu được giữ tạm trong RAM của tab:', err);
         }
-        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(list));
-      } catch (e) {
-        console.warn('[HIUDatabase] Lỗi ghi LocalStorage:', e);
-      }
-    }
-
-    _deleteFromLocalStorage(ticketId) {
-      try {
-        const list = this._getFromLocalStorage();
-        const updated = list.filter(t => t.ticketId !== ticketId);
-        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(updated));
-        return true;
-      } catch (e) {
-        console.warn('[HIUDatabase] Lỗi xoá LocalStorage:', e);
-        return false;
-      }
-    }
-
-    async _syncFromLocalStorageToIndexedDB() {
-      try {
-        const localList = this._getFromLocalStorage();
-        if (localList.length === 0 || !this.db) return;
-
-        const tx = this.db.transaction([STORE_NAME], 'readwrite');
-        const store = tx.objectStore(STORE_NAME);
-
-        for (const item of localList) {
-          if (item && item.ticketId) {
-            store.put(item);
-          }
-        }
-      } catch (e) {
-        console.warn('[HIUDatabase] Lỗi đồng bộ LocalStorage -> IndexedDB:', e);
       }
     }
 
@@ -440,7 +302,6 @@
           }
         });
       }
-      // Phát cả CustomEvent cho DOM
       window.dispatchEvent(new CustomEvent('hiudb:' + event, { detail: data }));
     }
   }

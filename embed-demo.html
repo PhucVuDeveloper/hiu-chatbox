@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trang Demo Nhúng Widget Chatbox Phòng CNTT HIU</title>
+  
+  <!-- Giả lập CSS riêng của website trường / trang WordPress hiện tại -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f1f5f9;
+      color: #334155;
+    }
+    .demo-navbar {
+      background: #c8102e;
+      color: white;
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .demo-navbar h1 {
+      font-size: 20px;
+      margin: 0;
+    }
+    .demo-container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: white;
+      padding: 36px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      line-height: 1.8;
+    }
+    .btn-demo-trigger {
+      background: #0b2546;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-right: 12px;
+      transition: background 0.2s;
+    }
+    .btn-demo-trigger:hover {
+      background: #15325b;
+    }
+    .btn-demo-ticket {
+      background: #c8102e;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+    .btn-demo-ticket:hover {
+      background: #a50b24;
+    }
+    .code-box {
+      background: #1e293b;
+      color: #38bdf8;
+      padding: 16px 20px;
+      border-radius: 8px;
+      font-family: Consolas, monospace;
+      font-size: 14px;
+      overflow-x: auto;
+      margin: 20px 0;
+    }
+  </style>
+
+  <!-- ========================================================
+       CHỈ CẦN 2 DÒNG DUY NHẤT ĐỂ NHÚNG WIDGET VÀO MỌI WEBSITE
+       ======================================================== -->
+  <link rel="stylesheet" href="chatbox-widget.css?v=3.1.6">
+  <script src="chatbox-widget.js?v=3.1.6"></script>
+</head>
+<body>
+
+  <!-- Thanh menu giả lập của trang web trường -->
+  <div class="demo-navbar">
+    <h1>Trường Đại học Quốc tế Hồng Bàng - HIU (Demo Nhúng Widget)</h1>
+    <span>Trang chủ / Phòng Công nghệ thông tin</span>
+  </div>
+
+  <div class="demo-container">
+    <h2>Trang Kiểm Thử Tích Hợp Chatbox Dạng Widget Độc Lập</h2>
+    <p>
+      Trang web này đóng vai trò như trang web chính thức của trường (ví dụ <code>https://hiu.vn/phong/phong-cong-nghe-thong-tin/</code>). 
+      Toàn bộ giao diện Chatbox và Phiếu tiếp nhận hỗ trợ IT đã được đóng gói thành một <strong>Widget độc lập</strong>.
+    </p>
+
+    <h3>🎯 Cách thức nhúng vào WordPress / Website bất kỳ:</h3>
+    <p>Chỉ cần dán 2 dòng sau vào trước thẻ đóng <code>&lt;/body&gt;</code> của trang web:</p>
+    <div class="code-box">
+&lt;!-- 1. Nạp CSS độc lập của Widget --&gt;<br>
+&lt;link rel="stylesheet" href="https://phucvudeveloper.github.io/hiu-chatbox/chatbox-widget.css"&gt;<br><br>
+&lt;!-- 2. Nạp file JavaScript tự động nạp HTML và khởi tạo --&gt;<br>
+&lt;script src="https://phucvudeveloper.github.io/hiu-chatbox/chatbox-widget.js"&gt;&lt;/script&gt;
+    </div>
+
+    <h3>🚀 Kiểm tra tương tác với các nút trên trang web chủ:</h3>
+    <p>Bạn có thể bấm vào các nút bên dưới để điều khiển Chatbox từ chính nội dung bài viết của website:</p>
+    
+    <div style="margin-top: 24px;">
+      <button class="btn-demo-trigger" onclick="HIUChatbox.open()">
+        <i class="fa-solid fa-comments"></i> Mở khung Chatbox
+      </button>
+
+      <button class="btn-demo-ticket" onclick="HIUChatbox.openTicket()">
+        <i class="fa-solid fa-ticket"></i> Mở Phiếu hỗ trợ kỹ thuật (Ticket)
+      </button>
+    </div>
+
+    <div style="margin-top: 30px; padding: 16px; background: #e0f2fe; border-left: 4px solid #0284c7; border-radius: 4px;">
+      <strong>Lưu ý:</strong> Nút tròn nổi <strong>"Hỏi IT Office"</strong> ở góc dưới bên phải màn hình được tự động sinh ra và luôn sẵn sàng giải đáp 24/7 cho Sinh viên và Giảng viên.
+    </div>
+  </div>
+
+</body>
+</html>

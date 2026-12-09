@@ -278,6 +278,7 @@ const AUDIENCE_CHIPS = {
     { text: 'Xem điểm thi & Điểm rèn luyện', query: 'Hướng dẫn xem kết quả học tập và điểm rèn luyện' },
     { text: 'Đăng ký thi lại học phần', query: 'Hướng dẫn sinh viên đăng ký thi lại trên student.hiu.vn' },
     { text: 'Nộp học phí online', query: 'Hướng dẫn thanh toán học phí lệ phí trực tuyến' },
+    { text: 'Tham gia lớp học trực tuyến', query: 'Hướng dẫn tham gia vào lớp học trực tuyến' },
     { text: 'Phần mềm Turnitin SV', query: 'Hướng dẫn sinh viên sử dụng phần mềm chống đạo văn Turnitin' },
     { text: 'Thi trắc nghiệm trên máy', query: 'Hướng dẫn thi trắc nghiệm trên máy và nộp bài' },
     { text: 'Điểm danh QR OneUni', query: 'Hướng dẫn sinh viên điểm danh qua app OneUni' }
@@ -291,6 +292,7 @@ const AUDIENCE_CHIPS = {
     { text: 'Quản lý tính vượt giờ & EMS', query: 'Hướng dẫn quản lý tính vượt giờ và phần mềm EMS cấp khoa' },
     { text: 'Cổng Nghiên cứu khoa học', query: 'Hướng dẫn giảng viên sử dụng cổng nghiên cứu khoa học NCKH' },
     { text: 'Tạo lớp học ảo Teams & E-learning', query: 'Hướng dẫn giảng viên tạo lớp học ảo và thêm mã code trên Elearning và Teams' },
+    { text: 'Tích hợp MS-Team vào lịch giảng', query: 'Hướng dẫn giảng viên tích hợp MS-Team vào lịch giảng trực tuyến' },
     { text: 'Chống đạo văn Turnitin GV', query: 'Hướng dẫn giảng viên sử dụng phần mềm chống đạo văn Turnitin' },
     { text: 'Ứng dụng di động OneUni', query: 'Hướng dẫn giảng viên sử dụng ứng dụng OneUni điểm danh QR' },
     { text: 'Reset pass lecturer.hiu.vn', query: 'Hướng dẫn đặt lại mật khẩu cổng thông tin giảng viên lecturer.hiu.vn' }
@@ -650,17 +652,21 @@ Khi các bạn sinh viên bị quên hoặc mất mật khẩu đăng nhập tr�
   },
   {
     role: 'student',
-    keywords: ["ms teams", "teams", "microsoft teams sinh viên", "lớp học ảo teams", "vào lớp học ảo", "teams trên điện thoại", "teams trên máy tính"],
-    response: `<strong>HƯỚNG DẪN THAM GIA LỚP HỌC TRỰC TUYẾN MICROSOFT TEAMS</strong><br><br>
-    Chào bạn! Hướng dẫn sinh viên tham gia lớp học ảo qua phần mềm Microsoft Teams:<br><br>
-• <strong>1. Đăng nhập:</strong> Tải ứng dụng Microsoft Teams trên máy tính hoặc điện thoại ➔ Đăng nhập bằng tài khoản email trường cấp dạng <code>...@hiu.vn</code> (Office 365).<br>
-• <strong>2. Tham gia lớp học trên máy tính:</strong> Mở Teams ➔ Vào tab <em>Teams / Nhóm</em> để chọn lớp học phần, hoặc nhấp vào đường liên kết phòng học trực tuyến được Giảng viên gắn trên <a href="https://elearning.hiu.vn" target="_blank">elearning.hiu.vn</a>.<br>
-• <strong>3. Tham gia lớp học trên điện thoại:</strong> Mở app Teams ➔ Vào mục <em>Lịch (Calendar)</em> hoặc bấm liên kết phòng học để tham gia lớp học ảo mọi lúc mọi nơi.<br>
-• <strong>4. Tham gia bằng mã Code:</strong> Nhấn nút <em>"Join or create team"</em> ➔ Nhập mã Code lớp học do Thầy/Cô cung cấp để vào nhóm lớp.<br><br>
+    keywords: [
+      "tham gia vào lớp học trực tuyến", "tham gia lớp học trực tuyến",
+      "hướng dẫn tham gia vào lớp học trực tuyến", "hướng dẫn tham gia lớp học trực tuyến",
+      "vào lớp học trực tuyến", "lớp học trực tuyến", "cách vào lớp học trực tuyến",
+      "ms teams", "teams", "microsoft teams sinh viên", "lớp học ảo teams", "vào lớp học ảo",
+      "teams trên điện thoại", "teams trên máy tính", "mã code teams"
+    ],
+    response: `<strong>HƯỚNG DẪN THAM GIA VÀO LỚP HỌC TRỰC TUYẾN</strong><br><br>
+    Chào bạn! Để tham gia vào lớp học trực tuyến theo lịch học của Trường Đại học Quốc tế Hồng Bàng (HIU), bạn thực hiện theo hướng dẫn chính thức sau:<br><br>
+• <strong>1. Đăng nhập hệ thống:</strong> Sử dụng tài khoản <strong>Cổng thông tin sinh viên (<a href="https://student.hiu.vn" target="_blank">student.hiu.vn</a>)</strong> và tài khoản <strong>Microsoft Office 365 (<code>@hiu.vn</code>)</strong> do Nhà trường cấp.<br>
+• <strong>2. Truy cập lớp học trực tuyến theo lịch:</strong> Kiểm tra lịch học trực tuyến của học phần ➔ bấm vào liên kết tham gia lớp học trực tuyến tương ứng để vào phòng học đúng ca học.<br>
+• <strong>3. Xem hướng dẫn chi tiết từng bước (kèm hình ảnh minh họa):</strong> Bạn vui lòng bấm vào nút bên dưới để xem đầy đủ tài liệu hướng dẫn chính thức từ Trường.<br><br>
     <div class="bot-action-links">
-      <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-su-dung-ms-teams-cho-hoc-vien-sinh-vien/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-video"></i> Hướng dẫn Teams cho học viên - sinh viên</a>
-      <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-tham-gia-vao-lop-hoc-ao-tren-dien-thoai/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-mobile-screen"></i> Tham gia lớp học trên điện thoại</a>
-      <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-tham-gia-lop-hoc-truc-truyen-tren-may-tinh/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-laptop"></i> Tham gia lớp học trên máy tính</a>
+      <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-tham-gia-vao-lop-hoc-truc-tuyen/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-chalkboard-user"></i> Hướng dẫn tham gia vào lớp học trực tuyến</a>
+      <a href="https://student.hiu.vn" target="_blank" class="btn-bot-action"><i class="fa-solid fa-globe"></i> Vào cổng student.hiu.vn</a>
     </div>`
   },
   {
@@ -839,8 +845,8 @@ Khi các bạn sinh viên bị quên hoặc mất mật khẩu đăng nhập tr�
       "dung lượng onedrive", "tải file lên onedrive gv", "chia sẻ giáo trình", "lưu giáo trình đám mây",
       "onedrive 1tb giảng viên", "đồng bộ onedrive", "dung lượng onedrive gv"
     ],
-    response: `<strong>HƯỚNG DẪN DÀNH CHO QUÝ THẦY/CÔ: LƯU TRỮ ĐÁM MÂY ONEDRIVE (1.000 GB)</strong><br><br>
-    Kính thưa Quý Thầy/Cô, tài khoản Office 365 do HIU cấp cung cấp <strong>1.000 GB (1 TB)</strong> lưu trữ đám mây OneDrive bảo mật cao phục vụ công tác giảng dạy:<br><br>
+    response: `<strong>HƯỚNG DẪN DÀNH CHO QUÝ THẦY/CÔ: LƯU TRỮ ĐÁM MÂY ONEDRIVE</strong><br><br>
+    Kính thưa Quý Thầy/Cô, tài khoản Office 365 do HIU cấp đi kèm dịch vụ lưu trữ đám mây OneDrive bảo mật cao phục vụ công tác giảng dạy:<br><br>
 • <strong>1. Truy cập OneDrive:</strong> Đăng nhập cổng <a href="https://portal.office.com" target="_blank">portal.office.com</a> ➔ Bấm vào biểu tượng ứng dụng (App launcher ở góc trên bên trái) ➔ Chọn <strong>OneDrive</strong>.<br>
 • <strong>2. Lưu trữ & Đồng bộ dữ liệu:</strong> Thầy/Cô có thể tải lên bài giảng, đề thi, tài liệu nghiên cứu và đồng bộ tự động giữa máy tính cá nhân và đám mây.<br>
 • <strong>3. Chia sẻ tài liệu cho sinh viên và đồng nghiệp:</strong> Tạo liên kết chia sẻ quyền Xem (View only) hoặc Chỉnh sửa (Edit) thuận tiện mà không sợ thất lạc dữ liệu.<br><br>
@@ -875,6 +881,7 @@ Khi các bạn sinh viên bị quên hoặc mất mật khẩu đăng nhập tr�
   - <em>Trường hợp Quý Thầy/Cô quên mật khẩu portal:</em> Kính mời Thầy/Cô liên hệ Phòng CNTT qua email <code>itoffice@hiu.vn</code> hoặc hotline <code>028.7308.3456 (ext 3435)</code> / <code>081 7971 901</code> để được hỗ trợ reset ngay.<br><br>
     <div class="bot-action-links">
       <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-giang-vien-xem-lich-giang-day/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-calendar-days"></i> Hướng dẫn xem lịch giảng dạy</a>
+      <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-giang-vien-su-dung-tich-hop-ms-team-vao-lich-giang/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-calendar-plus"></i> Tích hợp MS-Team vào lịch giảng</a>
       <a href="https://lecturer.hiu.vn" target="_blank" class="btn-bot-action"><i class="fa-solid fa-chalkboard-user"></i> Vào cổng lecturer.hiu.vn</a>
     </div>`
   },
@@ -1011,8 +1018,31 @@ Khi các bạn sinh viên bị quên hoặc mất mật khẩu đăng nhập tr�
       <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-cac-buoc-chuan-bi-giang-day-hoc-truc-tuyen-cho-giang-vien/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-list-check"></i> Các bước chuẩn bị giảng dạy</a>
       <a href="https://hiu.vn/huong-dan-su-dung/cac-buoc-xay-dung-bai-giang-e-elearning/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-chalkboard"></i> Các bước xây dựng bài giảng</a>
       <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-giang-vien-tao-lop-hoc-ao-tren-elearing/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-video"></i> Tạo lớp học ảo & mã code</a>
+      <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-giang-vien-su-dung-tich-hop-ms-team-vao-lich-giang/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-calendar-plus"></i> Tích hợp MS-Team vào lịch giảng</a>
       <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-backup-restore-bai-giang/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-box-archive"></i> Hướng dẫn Backup & Restore</a>
       <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-su-dung-cong-cu-danh-gia-cham-diem/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-marker"></i> Công cụ đánh giá/chấm điểm</a>
+    </div>`
+  },
+  {
+    role: 'faculty',
+    keywords: [
+      "tích hợp ms-team", "tích hợp ms-team vào lịch giảng", "tích hợp ms team", "tích hợp ms teams",
+      "tích hợp teams vào lịch giảng", "tích hợp microsoft teams vào lịch giảng", "ms-team lịch giảng",
+      "lịch giảng trực tuyến", "tích hợp lịch giảng trực tuyến", "gắn link teams vào lịch giảng",
+      "liên kết teams vào lịch giảng", "thêm ms-team vào lịch giảng", "hướng dẫn giảng viên tích hợp ms-team",
+      "tích hợp teams lecturer", "tích hợp teams cổng giảng viên"
+    ],
+    response: `<strong>HƯỚNG DẪN DÀNH CHO QUÝ THẦY/CÔ: TÍCH HỢP MS-TEAM VÀO LỊCH GIẢNG TRỰC TUYẾN</strong><br><br>
+    Kính thưa Quý Thầy/Cô, tính năng tích hợp <strong>Microsoft Teams (MS-Team)</strong> trực tiếp vào lịch giảng trực tuyến giúp Thầy/Cô đồng bộ phòng học ảo ngay trên lịch giảng dạy của Nhà trường, để sinh viên truy cập đúng lớp học nhanh chóng và thuận tiện:<br><br>
+• <strong>1. Chuẩn bị tài khoản:</strong> Quý Thầy/Cô sử dụng tài khoản <strong>Cổng thông tin giảng viên (<a href="https://lecturer.hiu.vn" target="_blank">lecturer.hiu.vn</a>)</strong> và tài khoản <strong>Microsoft Office 365 (<code>@hiu.vn</code>)</strong> đã kích hoạt MS Teams.<br>
+• <strong>2. Quy trình tích hợp MS-Team vào lịch giảng:</strong><br>
+  - Đăng nhập hệ thống giảng dạy trực tuyến và mở mục <strong>Lịch giảng dạy</strong> của lớp học phần.<br>
+  - Chọn buổi dạy / lớp học phần trực tuyến cần tạo phòng học ➔ thực hiện thao tác <strong>tích hợp / gắn liên kết phòng họp MS-Team</strong> theo đúng hướng dẫn chi tiết từng bước của Trường.<br>
+  - Sau khi lưu, liên kết phòng học MS-Team sẽ tự động đồng bộ để Quý Thầy/Cô và sinh viên vào lớp đúng giờ.<br>
+• <strong>3. Xem tài liệu hướng dẫn chi tiết từng bước (kèm hình ảnh minh họa):</strong> Quý Thầy/Cô vui lòng bấm vào nút bên dưới để mở bài viết chính thức trên cổng thông tin HIU.<br><br>
+    <div class="bot-action-links">
+      <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-giang-vien-su-dung-tich-hop-ms-team-vao-lich-giang/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-calendar-plus"></i> Hướng dẫn tích hợp MS-Team vào lịch giảng trực tuyến</a>
+      <a href="https://lecturer.hiu.vn" target="_blank" class="btn-bot-action"><i class="fa-solid fa-chalkboard-user"></i> Vào cổng lecturer.hiu.vn</a>
     </div>`
   },
   {
@@ -1079,8 +1109,9 @@ Khi các bạn sinh viên bị quên hoặc mất mật khẩu đăng nhập tr�
     keywords: ['liên hệ', 'hotline', 'địa chỉ', 'sđt', 'điện thoại', 'email', 'ở đâu', 'cơ sở', 'lầu 9', 'lầu 09'],
     response: `📍 <strong>THÔNG TIN LIÊN HỆ PHÒNG CÔNG NGHỆ THÔNG TIN (IT OFFICE):</strong><br><br>
     🏢 <strong>Văn phòng làm việc:</strong><br>
-    • <strong>Cơ sở Điện Biên Phủ:</strong> Lầu 09 – Tòa nhà 215 Điện Biên Phủ, Phường Gia Định (Bình Thạnh), TP.HCM.<br>
-    • <strong>Cơ sở Nguyễn Gia Trí:</strong> 36/70 Nguyễn Gia Trí, Phường Thạnh Mỹ Tây (Bình Thạnh), TP.HCM.<br><br>
+    • <strong>Trụ sở:</strong> 215 Điện Biên Phủ, P. Gia Định, TP.HCM (Lầu 09 phòng 9.9)<br>
+    • <strong>Cơ sở 2:</strong> 36/70 Nguyễn Gia Trí, P. Thạnh Mỹ Tây, TP.HCM<br>
+    • <strong>Cơ sở 3:</strong> 120 Hòa Bình, P. Tân Phú, TP.HCM (Khu D lầu 04)<br><br>
     📞 <strong>Điện thoại:</strong> 028.7308.3456 – Ext: <strong>3435</strong><br>
     📱 <strong>Hotline IT:</strong> <strong>081 7971 901</strong> | 0938.69.2015 - 0964.239.172<br>
     ✉️ <strong>Email chính thức:</strong> <code>itoffice@hiu.vn</code><br>
@@ -1203,8 +1234,21 @@ function getInitialWelcomeHTML() {
 }
 
 // Reset chatbox state back to initial role selection screen
+function updateTicketControlsVisibility(role) {
+  const isFaculty = (role === 'faculty');
+  const ticketModalBtn = document.getElementById('ticketModalBtn');
+  if (ticketModalBtn) {
+    ticketModalBtn.style.display = isFaculty ? 'none' : '';
+  }
+  const ticketPills = document.querySelectorAll('.ticket-pill');
+  ticketPills.forEach(el => {
+    el.style.display = isFaculty ? 'none' : '';
+  });
+}
+
 window.resetChatboxState = function() {
   userRole = null;
+  updateTicketControlsVisibility(null);
   const chatWindow = document.getElementById('chatWindow');
   if (chatWindow) {
     chatWindow.classList.add('role-selection-mode');
@@ -1230,6 +1274,7 @@ window.resetChatboxState = function() {
 // Global role selector function
 window.setUserRole = function(role) {
   userRole = role;
+  updateTicketControlsVisibility(role);
 
   // Bỏ role-selection-mode để hiển thị thanh chat phía dưới và các công cụ
   const chatWindow = document.getElementById('chatWindow');
@@ -1792,6 +1837,24 @@ function getDissatisfiedOrMismatchResponse(query) {
   const greeting = isFaculty ? 'Kính thưa Quý Thầy/Cô,' : 'Chào bạn,';
   const roleTitle = isFaculty ? 'Thầy/Cô' : 'bạn';
 
+  if (isFaculty) {
+    return `
+      <div class="bot-notice-box" style="background: #FFF7ED; border-left: 4px solid #F97316; padding: 12px 14px; border-radius: 6px; margin-bottom: 12px;">
+        <i class="fa-solid fa-triangle-exclamation" style="color: #F97316; margin-right: 6px;"></i>
+        <strong>Ghi nhận phản hồi:</strong> ${greeting} Rất tiếc vì thông tin giải đáp trước đó chưa đúng với nhu cầu hoặc vấn đề thực tế mà Thầy/Cô đang gặp phải!
+      </div>
+      Để được hỗ trợ kỹ thuật trực tiếp, chính xác và dứt điểm sự cố, kính mời Quý Thầy/Cô:<br><br>
+      🏢 <strong>1. Đến trực tiếp Văn phòng Phòng Công nghệ thông tin (IT Office):</strong><br>
+      • <strong>Trụ sở:</strong> 215 Điện Biên Phủ, P. Gia Định, TP.HCM (Lầu 09 phòng 9.9)<br>
+      • <strong>Cơ sở 2:</strong> 36/70 Nguyễn Gia Trí, P. Thạnh Mỹ Tây, TP.HCM<br>
+      • <strong>Cơ sở 3:</strong> 120 Hòa Bình, P. Tân Phú, TP.HCM (Khu D lầu 04)<br>
+      • <em>(Chuyên viên kỹ thuật IT luôn trực sẵn sàng hỗ trợ trực tiếp và ưu tiên xử lý cho Quý Thầy/Cô).</em><br><br>
+      📞 <strong>2. Liên hệ trực tiếp qua Kênh hỗ trợ ưu tiên dành cho Giảng viên:</strong><br>
+      • <strong>Hotline IT:</strong> <code>028.7308.3456 (ext: 3435)</code> | Hotline trực 24/7: <strong>081 7971 901</strong><br>
+      • <strong>Email:</strong> <code>itoffice@hiu.vn</code> (ghi rõ Họ tên, Mã CBGV, Khoa/Viện công tác).
+    `;
+  }
+
   return `
     <div class="bot-notice-box" style="background: #FFF7ED; border-left: 4px solid #F97316; padding: 12px 14px; border-radius: 6px; margin-bottom: 12px;">
       <i class="fa-solid fa-triangle-exclamation" style="color: #F97316; margin-right: 6px;"></i>
@@ -1799,13 +1862,12 @@ function getDissatisfiedOrMismatchResponse(query) {
     </div>
     Để được hỗ trợ kỹ thuật trực tiếp, chính xác và dứt điểm sự cố, ${roleTitle} vui lòng lựa chọn 1 trong 2 phương án sau:<br><br>
     🏢 <strong>1. Lên gặp trực tiếp Chuyên viên Phòng Công nghệ thông tin (IT Office):</strong><br>
-    • <strong>Cơ sở Điện Biên Phủ:</strong> Lầu 09 (Phòng 9.9) – Tòa nhà 215 Điện Biên Phủ, P. Gia Định, TP.HCM.<br>
-    • <strong>Cơ sở Nguyễn Gia Trí:</strong> 36/70 Nguyễn Gia Trí, P. Thạnh Mỹ Tây, TP.HCM.<br>
-    • <strong>Cơ sở Hoà Bình:</strong> Khu D (Lầu 04) - 120 Hòa Bình, P. Tân Phú, TP.HCM.<br>
-    • <em>(${isFaculty ? 'Chuyên viên kỹ thuật IT luôn trực sẵn sàng hỗ trợ trực tiếp và ưu tiên xử lý cho Quý Thầy/Cô' : 'Khi đi, bạn vui lòng mang theo Thẻ sinh viên hoặc CCCD và thiết bị gặp sự cố để chuyên viên kỹ thuật kiểm tra và xử lý trực tiếp'}).</em><br><br>
+    • <strong>Trụ sở:</strong> 215 Điện Biên Phủ, P. Gia Định, TP.HCM (Lầu 09 phòng 9.9)<br>
+    • <strong>Cơ sở 2:</strong> 36/70 Nguyễn Gia Trí, P. Thạnh Mỹ Tây, TP.HCM<br>
+    • <strong>Cơ sở 3:</strong> 120 Hòa Bình, P. Tân Phú, TP.HCM (Khu D lầu 04)<br><br>
     🎫 <strong>2. Tạo phiếu yêu cầu hỗ trợ kỹ thuật trực tuyến (IT Ticket):</strong><br>
-    • ${roleTitle === 'Thầy/Cô' ? 'Kính mời Thầy/Cô' : 'Bạn hãy'} bấm nút <strong>"Tạo phiếu hỗ trợ kỹ thuật"</strong> ngay bên dưới để gửi chi tiết yêu cầu kèm hình ảnh/video lỗi.<br>
-    • Chuyên viên Phòng CNTT sẽ tiếp nhận phiếu và liên hệ xử lý ngay cho ${roleTitle}.<br><br>
+    • Bạn hãy bấm nút <strong>"Tạo phiếu hỗ trợ kỹ thuật"</strong> ngay bên dưới để gửi chi tiết yêu cầu kèm hình ảnh/video lỗi.<br>
+    • Chuyên viên Phòng CNTT sẽ tiếp nhận phiếu và liên hệ xử lý ngay cho bạn.<br><br>
     📞 <strong>Kênh liên hệ hỗ trợ:</strong><br>
     • <strong>Hotline IT:</strong> <code>028.7308.3456 (ext: 3435)</code> | Hotline trực 24/7: <strong>081 7971 901</strong><br>
     • <strong>Email:</strong> <code>itoffice@hiu.vn</code><br><br>
@@ -1817,12 +1879,18 @@ function getDissatisfiedOrMismatchResponse(query) {
 
 // Helper to find best matching response with highest keyword specificity
 // ==========================================
-// SEMANTIC NLP & KNOWLEDGE MATCHING ENGINE
+// ADVANCED VIETNAMESE NLP & VECTOR SIMILARITY ENGINE (v2.0)
+// - Chuẩn hóa văn nói / viết tắt / teencode sinh viên & giảng viên
+// - Tự động sửa lỗi chính tả mờ (Fuzzy Matching - Damerau-Levenshtein)
+// - Lập chỉ mục TF-IDF & tính độ tương đồng vector (Cosine Similarity)
+// - Bản đồ khái niệm ngữ nghĩa HIU + Bảo vệ xung đột nền tảng & mật khẩu
+// - Gợi ý chủ đề gần đúng khi câu hỏi mơ hồ (Did You Mean)
 // ==========================================
 const HIU_SEMANTIC_CONCEPTS = [
   { id: 'admission', terms: ['nhap hoc', 'nguyen vong', 'xet tuyen', 'tuyen sinh', 'tan sinh vien'] },
   { id: 'exam_computer', terms: ['thi trac nghiem', 'phan mem thi', 'thi tren may', 'nop bai thi trac nghiem', 'bai thi trac nghiem'] },
   { id: 'elearning', terms: ['elearning', 'e-learning', 'e learning', 'lms', 'moodle', 'giang day truc tuyen', 'bai giang dien tu', 'nop bai tap', 'nop do an', 'nop tieu luan', 'tai bai giang', 'quiz'] },
+  { id: 'online_class_student', terms: ['tham gia vao lop hoc truc tuyen', 'tham gia lop hoc truc tuyen', 'vao lop hoc truc tuyen', 'lop hoc truc tuyen'] },
   { id: 'office365', terms: ['office 365', 'office365', 'office', 'm365', 'microsoft 365', 'word', 'excel', 'powerpoint', 'outlook', 'ban quyen office', 'cai office', 'tai office', 'portal.office.com', 'microsoft'] },
   { id: 'teams', terms: ['teams', 'ms teams', 'microsoft teams', 'hop teams', 'lop teams', 'phong teams', 'ma code teams', 'code lop', 'lop hoc ao'] },
   { id: 'oneuni', terms: ['oneuni', 'one uni', 'app', 'ung dung di dong', 'diem danh qr', 'quet qr', 'qr code'] },
@@ -1847,23 +1915,124 @@ const SYSTEM_DOMAINS = new Set([
   'authenticator', 'onedrive', 'portal_student', 'portal_faculty', 'exam_computer'
 ]);
 
+// 1. TỪ ĐIỂN CHUẨN HÓA VĂN NÓI, VIẾT TẮT & TEENCODE SINH VIÊN / GIẢNG VIÊN
+const VI_SLANG_PHRASE_MAP = [
+  [/\bdk\s*hp\b/g, 'dang ky hoc phan'],
+  [/\bdang\s*ky\s*hp\b/g, 'dang ky hoc phan'],
+  [/\bdong\s*hp\b/g, 'dong hoc phi'],
+  [/\bnop\s*hp\b/g, 'nop hoc phi'],
+  [/\bthi\s*tn\b/g, 'thi trac nghiem'],
+  [/\bms\s*teams?\b/g, 'microsoft teams'],
+  [/\be[\s-]*learning\b/g, 'elearning'],
+  [/\bone[\s-]*uni\b/g, 'oneuni'],
+  [/\boffice\s*365\b/g, 'office 365'],
+  [/\bmat\s*khau\b/g, 'mat khau']
+];
+
+const VI_SLANG_WORD_MAP = {
+  'ko': 'khong', 'k': 'khong', 'kg': 'khong', 'hok': 'khong', 'hem': 'khong', 'hong': 'khong',
+  'dc': 'duoc', 'dk': 'dang ky', 'dky': 'dang ky', 'dkhp': 'dang ky hoc phan', 'dkmh': 'dang ky mon hoc',
+  'mk': 'mat khau', 'pw': 'mat khau', 'pwd': 'mat khau', 'passwd': 'mat khau', 'password': 'mat khau', 'matkhau': 'mat khau',
+  'tk': 'tai khoan', 'acc': 'tai khoan', 'account': 'tai khoan', 'taikhoan': 'tai khoan',
+  'sv': 'sinh vien', 'sinhvien': 'sinh vien', 'gv': 'giang vien', 'giangvien': 'giang vien', 'cbgv': 'giang vien',
+  'o365': 'office 365', 'm365': 'office 365', 'office365': 'office 365', 'ms365': 'office 365',
+  'tkb': 'thoi khoa bieu', 'drl': 'diem ren luyen', 'nckh': 'nghien cuu khoa hoc', 'cvht': 'co van hoc tap',
+  'authen': 'authenticator', 'auth': 'authenticator', '2fa': 'authenticator', 'mfa': 'authenticator',
+  'msteams': 'microsoft teams', 'elearn': 'elearning', 'bt': 'bai tap', 'btap': 'bai tap',
+  'dn': 'dang nhap', 'dt': 'dien thoai', 'sdt': 'so dien thoai', 'vs': 'voi', 'ntn': 'nhu the nao',
+  'bn': 'bao nhieu', 'j': 'gi', 'gj': 'gi', 'vo': 'vao', 'zay': 'vay', 'dzay': 'vay', 'wa': 'qua'
+};
+
+// 2. TỪ ĐIỂN THUẬT NGỮ CHUYÊN NGÀNH HIU CHO SỬA LỖI CHÍNH TẢ MỜ (FUZZY SPELL-CORRECTION)
+const HIU_DOMAIN_VOCAB = [
+  'elearning', 'moodle', 'office', 'microsoft', 'outlook', 'powerpoint', 'excel',
+  'teams', 'oneuni', 'turnitin', 'authenticator', 'onedrive', 'lecturer', 'student',
+  'vnpay', 'portal', 'similarity', 'mysignins', 'reset', 'hotline', 'ticket',
+  'nghien', 'giang', 'tuyen', 'nhiem', 'diem', 'truc', 'khoa', 'phuc', 'khao', 'luyen'
+];
+
 const VI_QUESTION_STOPWORDS = [
   'cho em hoi', 'cho toi hoi', 'cho hoi', 'lam sao de', 'lam sao', 'lam the nao de', 'lam the nao',
   'huong dan minh', 'huong dan em', 'huong dan giup', 'chi minh cach', 'chi em cach', 'cach nao de',
   'nhu the nao', 'the nao', 'o dau', 'xem o dau', 'tim o dau', 'tai dau', 'sao de',
   'voi a', 'nhe a', 'a', 'oi', 'voi', 'nhe', 'nha', 'giup em', 'giup minh', 'giup voi',
   'minh muon', 'em muon', 'toi muon', 'thay muon', 'co muon', 'can biet', 'muon biet',
-  'thong tin ve', 'hoi ve', 'cho minh', 'cho em', 'cho thay', 'cho co', 'co phai', 'cach'
+  'thong tin ve', 'hoi ve', 'cho minh', 'cho em', 'cho thay', 'cho co', 'co phai', 'cach',
+  'tai sao', 'vi sao', 'bi loi', 'khong vao duoc', 'khong dang nhap duoc'
 ];
 
-function cleanQueryText(query) {
-  let text = removeVietnameseTones(query).toLowerCase();
+function nlpEditDistance(a, b) {
+  const m = a.length, n = b.length;
+  if (Math.abs(m - n) > 2) return 99;
+  const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+  for (let i = 0; i <= m; i++) dp[i][0] = i;
+  for (let j = 0; j <= n; j++) dp[0][j] = j;
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        dp[i][j] = Math.min(dp[i][j], dp[i - 2][j - 2] + 1);
+      }
+    }
+  }
+  return dp[m][n];
+}
+
+function normalizeVietnameseSlangAndTypos(rawText) {
+  let text = removeVietnameseTones(rawText).toLowerCase();
+  text = text.replace(/[^\w\s.\-]/g, ' ').replace(/\s+/g, ' ').trim();
+
+  // Bước 1: Chuẩn hóa cụm từ viết tắt phổ biến
+  for (const [pattern, replacement] of VI_SLANG_PHRASE_MAP) {
+    text = text.replace(pattern, replacement);
+  }
+
+  // Bước 2: Chuẩn hóa từng từ viết tắt & sửa lỗi chính tả mờ (Fuzzy Matching)
+  const words = text.split(' ').filter(Boolean);
+  const corrected = words.map(w => {
+    if (VI_SLANG_WORD_MAP[w]) return VI_SLANG_WORD_MAP[w];
+    if (w.length >= 5 && !w.includes('.') && !HIU_DOMAIN_VOCAB.includes(w)) {
+      const maxDist = w.length >= 7 ? 2 : 1;
+      let bestMatch = w;
+      let bestDist = maxDist + 1;
+      for (const vocabWord of HIU_DOMAIN_VOCAB) {
+        if (Math.abs(vocabWord.length - w.length) <= maxDist) {
+          const d = nlpEditDistance(w, vocabWord);
+          if (d < bestDist) {
+            bestDist = d;
+            bestMatch = vocabWord;
+          }
+        }
+      }
+      return bestMatch;
+    }
+    return w;
+  });
+
+  return corrected.join(' ').replace(/\s+/g, ' ').trim();
+}
+
+function cleanQueryText(normalizedUnaccented) {
+  let text = normalizedUnaccented;
   for (const sw of VI_QUESTION_STOPWORDS) {
     const regex = new RegExp('\\b' + sw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'g');
     text = text.replace(regex, ' ');
   }
   return text.replace(/\s+/g, ' ').trim();
 }
+
+function tokenizeForVector(text) {
+  const words = text.replace(/[^\w\s]/g, ' ').split(/\s+/).filter(w => w.length > 1);
+  const tokens = [...words];
+  for (let i = 0; i < words.length - 1; i++) {
+    tokens.push(words[i] + '_' + words[i + 1]); // Bigram token
+  }
+  return tokens;
+}
+
+// 3. TỰ ĐỘNG LẬP CHỈ MỤC TOÀN VĂN & VECTOR TF-IDF (COSINE SIMILARITY)
+let _hiuIdfMap = null;
 
 function ensureItemIndexed(item) {
   if (item._indexed) return;
@@ -1875,7 +2044,8 @@ function ensureItemIndexed(item) {
   const plainText = (item.response || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
   item._plainTextUnaccented = removeVietnameseTones(plainText).toLowerCase();
 
-  const combined = item._titleUnaccented + ' ' + (item.keywords || []).map(k => removeVietnameseTones(k).toLowerCase()).join(' ');
+  const kwJoined = (item.keywords || []).map(k => removeVietnameseTones(k).toLowerCase()).join(' ');
+  const combined = item._titleUnaccented + ' ' + kwJoined;
 
   item._concepts = [];
   for (const c of HIU_SEMANTIC_CONCEPTS) {
@@ -1888,12 +2058,100 @@ function ensureItemIndexed(item) {
                        item._titleUnaccented.includes('mat khau') ||
                        item._titleUnaccented.includes('pass');
 
+  // Tính tần suất từ có trọng số (Title x3, Keywords x2, Body x1) cho TF-IDF
+  const tf = {};
+  const addTokens = (str, weight) => {
+    for (const tok of tokenizeForVector(str)) {
+      tf[tok] = (tf[tok] || 0) + weight;
+    }
+  };
+  addTokens(item._titleUnaccented, 3);
+  addTokens(kwJoined, 2);
+  addTokens(item._plainTextUnaccented, 1);
+  item._tf = tf;
+
   item._indexed = true;
 }
 
+function ensureCorpusTfIdfIndexed() {
+  if (_hiuIdfMap) return;
+  const totalDocs = HIU_KNOWLEDGE_BASE.length || 1;
+  const docFreq = {};
+
+  for (const item of HIU_KNOWLEDGE_BASE) {
+    ensureItemIndexed(item);
+    for (const tok of Object.keys(item._tf)) {
+      docFreq[tok] = (docFreq[tok] || 0) + 1;
+    }
+  }
+
+  _hiuIdfMap = {};
+  for (const tok of Object.keys(docFreq)) {
+    _hiuIdfMap[tok] = Math.log((totalDocs + 1) / (docFreq[tok] + 1)) + 1;
+  }
+
+  // Tính sẵn chuẩn vector (L2 norm) của từng bài viết
+  for (const item of HIU_KNOWLEDGE_BASE) {
+    let normSq = 0;
+    const vec = {};
+    for (const [tok, count] of Object.entries(item._tf)) {
+      const w = (1 + Math.log(count)) * (_hiuIdfMap[tok] || 1);
+      vec[tok] = w;
+      normSq += w * w;
+    }
+    item._tfidfVec = vec;
+    item._tfidfNorm = Math.sqrt(normSq) || 1;
+  }
+}
+
+function computeTfIdfCosine(queryTokens, item) {
+  if (!queryTokens.length || !item._tfidfVec) return 0;
+  const qTf = {};
+  for (const tok of queryTokens) {
+    qTf[tok] = (qTf[tok] || 0) + 1;
+  }
+
+  let dot = 0;
+  let qNormSq = 0;
+  for (const [tok, count] of Object.entries(qTf)) {
+    const idf = (_hiuIdfMap && _hiuIdfMap[tok]) ? _hiuIdfMap[tok] : 1.0;
+    const qw = (1 + Math.log(count)) * idf;
+    qNormSq += qw * qw;
+    if (item._tfidfVec[tok]) {
+      dot += qw * item._tfidfVec[tok];
+    }
+  }
+  const qNorm = Math.sqrt(qNormSq);
+  if (qNorm === 0) return 0;
+  return dot / (qNorm * item._tfidfNorm);
+}
+
+function buildDidYouMeanHTML(candidates, rawQuery) {
+  const safeQuery = escapeHTML(rawQuery);
+  const buttonsHTML = candidates.map(c => {
+    const label = c.item._title || 'Xem hướng dẫn chi tiết';
+    const promptVal = (c.item.keywords && c.item.keywords[0]) ? c.item.keywords[0] : label;
+    const safePrompt = promptVal.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    return `<button type="button" class="btn-bot-action" style="text-align: left; justify-content: flex-start; width: 100%; margin-bottom: 6px;" onclick="openChatWithPrompt('${safePrompt}')"><i class="fa-solid fa-magnifying-glass"></i> ${escapeHTML(label)}</button>`;
+  }).join('');
+
+  const ticketBtnHTML = (userRole === 'faculty')
+    ? ''
+    : `<button type="button" class="btn-bot-action" style="background: #c8102e; color: #fff; border-color: #c8102e; width: 100%;" onclick="openTicketForm()"><i class="fa-solid fa-ticket"></i> Không phải các mục trên — Tạo phiếu hỗ trợ (Ticket)</button>`;
+
+  return `Tôi chưa chắc chắn hoàn toàn ý của câu hỏi <em>"${safeQuery}"</em>. Có phải ${userRole === 'faculty' ? 'Quý Thầy/Cô' : 'bạn'} đang muốn tìm hiểu một trong các nội dung gần nhất dưới đây không?<br><br>
+  <div class="bot-action-links" style="flex-direction: column; align-items: stretch;">
+    ${buttonsHTML}
+    ${ticketBtnHTML}
+  </div>`;
+}
+
 function findBestKnowledgeMatch(items, normalizedQuery) {
-  const unaccentedRaw = removeVietnameseTones(normalizedQuery).toLowerCase();
-  const unaccentedClean = cleanQueryText(normalizedQuery);
+  ensureCorpusTfIdfIndexed();
+
+  // Áp dụng chuẩn hóa văn nói, viết tắt & sửa lỗi chính tả mờ
+  const unaccentedRaw = normalizeVietnameseSlangAndTypos(normalizedQuery);
+  const unaccentedClean = cleanQueryText(unaccentedRaw);
 
   const PASSWORD_INTENT_TERMS = [
     'quen mat khau', 'quen pass', 'mat mat khau', 'mat pass', 'reset mat khau', 'reset pass',
@@ -1906,16 +2164,16 @@ function findBestKnowledgeMatch(items, normalizedQuery) {
     ['quen', 'mat', 'reset', 'doi', 'lay lai', 'cap lai', 'o dau'].some(w => unaccentedRaw.includes(w))
   );
 
-  // Active concepts in query
+  // Active concepts in normalized query
   const activeConcepts = HIU_SEMANTIC_CONCEPTS
     .filter(c => c.terms.some(t => unaccentedRaw.includes(t)))
     .map(c => c.id);
 
   const querySystems = activeConcepts.filter(c => SYSTEM_DOMAINS.has(c));
   const queryWords = unaccentedClean.split(' ').filter(w => w.length > 1);
+  const queryVectorTokens = tokenizeForVector(unaccentedClean || unaccentedRaw);
 
-  let bestItem = null;
-  let maxScore = 0;
+  const scoredCandidates = [];
 
   for (const item of items) {
     ensureItemIndexed(item);
@@ -1977,7 +2235,11 @@ function findBestKnowledgeMatch(items, normalizedQuery) {
       }
     }
 
-    // 5. Body text token hits
+    // 5. TF-IDF Cosine Similarity Vector Score (tối đa +80 điểm ngữ nghĩa)
+    const cosineSim = computeTfIdfCosine(queryVectorTokens, item);
+    score += cosineSim * 80;
+
+    // 6. Body text token hits
     let bodyHits = 0;
     for (const w of queryWords) {
       if (item._plainTextUnaccented.includes(w)) {
@@ -1986,14 +2248,30 @@ function findBestKnowledgeMatch(items, normalizedQuery) {
     }
     score += Math.min(bodyHits * 2, 20);
 
-    if (score > maxScore) {
-      maxScore = score;
-      bestItem = item;
+    if (score > 0) {
+      scoredCandidates.push({ item, score, cosineSim });
     }
   }
 
-  // Minimum confidence threshold of 15
-  return (bestItem && maxScore >= 15) ? bestItem.response : '';
+  if (scoredCandidates.length === 0) return '';
+
+  scoredCandidates.sort((a, b) => b.score - a.score);
+  const top = scoredCandidates[0];
+
+  // Đủ độ tin cậy cao -> trả về trực tiếp bài viết khớp nhất
+  if (top.score >= 18) {
+    return top.item.response;
+  }
+
+  // Độ tin cậy trung bình (câu hỏi quá ngắn / mơ hồ) -> Gợi ý top 3 chủ đề gần đúng
+  if (top.score >= 8 && !hasPasswordIntent) {
+    const suggestions = scoredCandidates.filter(c => c.score >= 8).slice(0, 3);
+    if (suggestions.length > 0) {
+      return buildDidYouMeanHTML(suggestions, normalizedQuery);
+    }
+  }
+
+  return '';
 }
 
 // Generate high accuracy response based on HIU IT Department specifications and userRole
@@ -2029,10 +2307,9 @@ function generateSmartResponse(query) {
       responseText = `Tôi đã ghi nhận câu hỏi của bạn: <em>"${escapeHTML(query)}"</em>.<br><br>
       Nội dung này hiện chưa có trong bộ câu hỏi hướng dẫn có sẵn của hệ thống. Để được hỗ trợ giải quyết nhanh nhất và chính xác nhất, bạn vui lòng thực hiện theo 2 cách sau:<br><br>
       🏢 <strong>1. Lên gặp trực tiếp Phòng Công nghệ thông tin (IT Office):</strong><br>
-      • <strong>Cơ sở Điện Biên Phủ:</strong> Lầu 09 – Tòa nhà 215 Điện Biên Phủ, P. Gia Định, TP.HCM.<br>
-      • <strong>Cơ sở Nguyễn Gia Trí:</strong> 36/70 Nguyễn Gia Trí, P. Thạnh Mỹ Tây, TP.HCM.<br>
-      • <strong>Cơ sở Hoà Bình:</strong> Khu D (Lầu 04) 120 Hòa Bình, P. Tân Phú, TP.HCM.<br>
-      • <em>(Khi đi, bạn vui lòng mang theo Thẻ sinh viên hoặc CCCD để Thầy/Cô kỹ thuật viên IT kiểm tra và hỗ trợ xử lý trực tiếp).</em><br><br>
+      • <strong>Trụ sở:</strong> 215 Điện Biên Phủ, P. Gia Định, TP.HCM (Lầu 09 phòng 9.9)<br>
+      • <strong>Cơ sở 2:</strong> 36/70 Nguyễn Gia Trí, P. Thạnh Mỹ Tây, TP.HCM<br>
+      • <strong>Cơ sở 3:</strong> 120 Hòa Bình, P. Tân Phú, TP.HCM (Khu D lầu 04)<br><br>
       🎫 <strong>2. Hoặc Tạo phiếu yêu cầu hỗ trợ kỹ thuật (Ticket):</strong><br>
       • Bạn hãy bấm vào nút <strong>"Tạo phiếu hỗ trợ kỹ thuật"</strong> ngay bên dưới để gửi yêu cầu, bộ phận IT sẽ tiếp nhận và liên hệ hỗ trợ bạn trong thời gian sớm nhất.<br><br>
       📞 <strong>Kênh liên hệ hỗ trợ:</strong><br>
@@ -2073,18 +2350,13 @@ function generateSmartResponse(query) {
       responseText = `Kính thưa Quý Thầy/Cô, hệ thống đã ghi nhận câu hỏi của Thầy/Cô: <em>"${escapeHTML(query)}"</em>.<br><br>
       Nội dung này hiện chưa có trong bộ tài liệu hướng dẫn chuẩn có sẵn. Để được hỗ trợ kịp thời phục vụ công tác giảng dạy, kính mời Quý Thầy/Cô:<br><br>
       🏢 <strong>1. Đến trực tiếp Văn phòng Phòng Công nghệ thông tin:</strong><br>
-      • <strong>Cơ sở Điện Biên Phủ:</strong> Lầu 09 – Tòa nhà 215 Điện Biên Phủ, P. Gia Định, TP.HCM.<br>
-      • <strong>Cơ sở Nguyễn Gia Trí:</strong> 36/70 Nguyễn Gia Trí, P. Thạnh Mỹ Tây, TP.HCM.<br>
-      • <strong>Cơ sở Hoà Bình:</strong> Khu D (Lầu 04) 120 Hòa Bình, P. Tân Phú, TP.HCM.<br>
+      • <strong>Trụ sở:</strong> 215 Điện Biên Phủ, P. Gia Định, TP.HCM (Lầu 09 phòng 9.9)<br>
+      • <strong>Cơ sở 2:</strong> 36/70 Nguyễn Gia Trí, P. Thạnh Mỹ Tây, TP.HCM<br>
+      • <strong>Cơ sở 3:</strong> 120 Hòa Bình, P. Tân Phú, TP.HCM (Khu D lầu 04)<br>
       • <em>(Chuyên viên kỹ thuật IT luôn trực để hỗ trợ trực tiếp và ưu tiên xử lý cho Quý Thầy/Cô).</em><br><br>
-      🎫 <strong>2. Hoặc Tạo phiếu yêu cầu hỗ trợ kỹ thuật (Ticket):</strong><br>
-      • Kính mời Thầy/Cô bấm nút <strong>"Tạo phiếu hỗ trợ kỹ thuật"</strong> bên dưới để tạo phiếu, chuyên viên IT sẽ tiếp nhận và liên hệ xử lý ngay cho Thầy/Cô.<br><br>
-      📞 <strong>Kênh hỗ trợ ưu tiên dành cho Giảng viên:</strong><br>
+      📞 <strong>2. Liên hệ trực tiếp qua Kênh hỗ trợ ưu tiên dành cho Giảng viên:</strong><br>
       • <strong>Hotline IT:</strong> <code>028.7308.3456 (ext: 3435)</code> | Hotline trực 24/7: <strong>081 7971 901</strong><br>
-      • <strong>Email:</strong> <code>itoffice@hiu.vn</code> (ghi rõ Họ tên, Mã CBGV, Khoa/Viện công tác).<br><br>
-      <div class="bot-action-links">
-        <button type="button" class="btn-bot-action" onclick="openTicketForm()"><i class="fa-solid fa-ticket"></i> Tạo phiếu hỗ trợ kỹ thuật (Ticket)</button>
-      </div>`;
+      • <strong>Email:</strong> <code>itoffice@hiu.vn</code> (ghi rõ Họ tên, Mã CBGV, Khoa/Viện công tác).`;
     }
 
     // Luôn đính kèm đường link hướng dẫn giảng viên
@@ -2153,9 +2425,9 @@ function generateSmartResponse(query) {
     responseText = `Tôi đã tiếp nhận câu hỏi của bạn: <em>"${escapeHTML(query)}"</em>.<br><br>
     Nội dung này hiện chưa có trong bộ câu hỏi hướng dẫn có sẵn của hệ thống. Bạn vui lòng:<br><br>
     🏢 <strong>1. Lên gặp trực tiếp Phòng Công nghệ thông tin (IT Office):</strong><br>
-    • <strong>Cơ sở Điện Biên Phủ:</strong> Lầu 09 – Tòa nhà 215 Điện Biên Phủ, P. Gia Định, TP.HCM.<br>
-    • <strong>Cơ sở Nguyễn Gia Trí:</strong> 36/70 Nguyễn Gia Trí, P. Thạnh Mỹ Tây, TP.HCM.<br>
-    • <strong>Cơ sở Hoà Bình:</strong> Khu D (Lầu 04) 120 Hòa Bình, P. Tân Phú, TP.HCM.<br>
+    • <strong>Trụ sở:</strong> 215 Điện Biên Phủ, P. Gia Định, TP.HCM (Lầu 09 phòng 9.9)<br>
+    • <strong>Cơ sở 2:</strong> 36/70 Nguyễn Gia Trí, P. Thạnh Mỹ Tây, TP.HCM<br>
+    • <strong>Cơ sở 3:</strong> 120 Hòa Bình, P. Tân Phú, TP.HCM (Khu D lầu 04)<br>
     🎫 <strong>2. Hoặc Tạo phiếu yêu cầu hỗ trợ kỹ thuật (Ticket):</strong><br>
     • Bấm nút <strong>"Tạo phiếu hỗ trợ kỹ thuật"</strong> bên dưới để gửi yêu cầu đến Phòng CNTT tiếp nhận xử lý.<br><br>
     📞 <strong>Hotline IT:</strong> <code>028.7308.3456 (ext: 3435)</code> | <code>081 7971 901</code><br>
@@ -3140,7 +3412,7 @@ window.handleTicketSubmit = async function(e) {
     department: 'Phòng Công nghệ thông tin HIU'
   };
 
-  // 1. Lưu trữ phiếu vào Cơ sở dữ liệu HIUDatabase (IndexedDB + LocalStorage)
+  // 1. Lưu trữ tạm phiếu vào bộ nhớ phiên HIUDatabase (sessionStorage - tự xóa khi đóng tab)
   try {
     if (window.HIUDatabase) {
       await window.HIUDatabase.recordTicket(newTicket);
