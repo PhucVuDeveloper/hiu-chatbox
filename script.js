@@ -266,14 +266,12 @@ function initPromoBar() {
 const AUDIENCE_CHIPS = {
   all: [
     { text: 'Mật khẩu Office 365 ở đâu?', query: 'Mật khẩu Office 365 xem ở đâu?' },
-    { text: 'Quên pass student.hiu.vn', query: 'Reset mật khẩu trên cổng thông tin sinh viên liên hệ đơn vị nào?' },
     { text: 'Đăng nhập E-learning LMS', query: 'Hướng dẫn đăng nhập trên Cổng E-learning' },
     { text: 'Xác thực Microsoft Authenticator', query: 'Hướng dẫn xác thực 2 bước Microsoft Authenticator' },
     { text: 'Hotline & Địa chỉ IT', query: 'Thông tin liên hệ và địa chỉ phòng CNTT' }
   ],
   student: [
     { text: 'Mật khẩu Office 365', query: 'Mật khẩu Office 365 xem ở đâu trên student.hiu.vn?' },
-    { text: 'Quên mật khẩu student.hiu.vn', query: 'Quên mật khẩu student.hiu.vn liên hệ ai để reset?' },
     { text: 'Đăng ký học phần & Tín chỉ', query: 'Hướng dẫn đăng ký học phần trên student.hiu.vn' },
     { text: 'Xem điểm thi & Điểm rèn luyện', query: 'Hướng dẫn xem kết quả học tập và điểm rèn luyện' },
     { text: 'Đăng ký thi lại học phần', query: 'Hướng dẫn sinh viên đăng ký thi lại trên student.hiu.vn' },
@@ -294,8 +292,7 @@ const AUDIENCE_CHIPS = {
     { text: 'Tạo lớp học ảo Teams & E-learning', query: 'Hướng dẫn giảng viên tạo lớp học ảo và thêm mã code trên Elearning và Teams' },
     { text: 'Tích hợp MS-Team vào lịch giảng', query: 'Hướng dẫn giảng viên tích hợp MS-Team vào lịch giảng trực tuyến' },
     { text: 'Chống đạo văn Turnitin GV', query: 'Hướng dẫn giảng viên sử dụng phần mềm chống đạo văn Turnitin' },
-    { text: 'Ứng dụng di động OneUni', query: 'Hướng dẫn giảng viên sử dụng ứng dụng OneUni điểm danh QR' },
-    { text: 'Reset pass lecturer.hiu.vn', query: 'Hướng dẫn đặt lại mật khẩu cổng thông tin giảng viên lecturer.hiu.vn' }
+    { text: 'Ứng dụng di động OneUni', query: 'Hướng dẫn giảng viên sử dụng ứng dụng OneUni điểm danh QR' }
   ],
   tips: [
     { text: '📘 Mẹo Word (Kẻ dòng, Sóng đỏ, Full màn hình)', query: 'Thủ thuật trong Word' },
@@ -426,23 +423,25 @@ const HIU_KNOWLEDGE_BASE = [
     response: `<strong>HƯỚNG DẪN TỔNG QUAN TÀI KHOẢN & BẢN QUYỀN OFFICE 365 SINH VIÊN HIU</strong><br><br>
     Chào bạn! Toàn bộ sinh viên Trường Đại học Quốc tế Hồng Bàng (HIU) đều được Nhà trường cấp miễn phí tài khoản Microsoft Office 365 bản quyền chính hãng trong suốt thời gian học tập:<br><br>
 • <strong>1. Quyền lợi bản quyền Office 365 dành cho sinh viên HIU:</strong><br>
-  - Sử dụng trọn bộ ứng dụng văn phòng: <strong>Word, Excel, PowerPoint, OneNote, Outlook, Microsoft Teams</strong>...<br>
+  - Sử dụng ứng dụng văn phòng: <strong>Outlook, Microsoft Teams</strong>. Đối với <strong>Word, Excel, PowerPoint</strong> nếu sinh viên muốn được cấp quyền sử dụng có thể đến gặp chuyên viên của P.CNTT để kích hoạt trên laptop cá nhân của sinh viên. Sinh viên có thể đến trong ba cơ sở này để được kích hoạt:<br>
+    &nbsp;&nbsp;◦ <strong>Trụ sở:</strong> 215 Điện Biên Phủ, P. Gia Định, TP.HCM (Lầu 09 phòng 9.9)<br>
+    &nbsp;&nbsp;◦ <strong>Cơ sở 2:</strong> 36/70 Nguyễn Gia Trí, P. Thạnh Mỹ Tây, TP.HCM<br>
+    &nbsp;&nbsp;◦ <strong>Cơ sở 3:</strong> 120 Hòa Bình, P. Tân Phú, TP.HCM (Khu D lầu 04)<br>
   - Được phép <strong>cài đặt bản quyền trên tối đa 05 thiết bị cá nhân</strong> (Máy tính để bàn PC, Laptop, Máy tính bảng, Điện thoại).<br><br>
 • <strong>2. Thông tin đăng nhập tài khoản:</strong><br>
-  - <strong>Tên đăng nhập (Email sinh viên):</strong> Dạng <code>[MSSV]@hiu.vn</code> hoặc email trường cấp.<br>
-  - <strong>Mật khẩu khởi tạo:</strong> Bạn đăng nhập vào <a href="https://student.hiu.vn" target="_blank">student.hiu.vn</a> ➔ Chọn menu <strong>"Thông tin chung"</strong> ➔ chọn <strong>"Thông tin sinh viên"</strong> để xem mật khẩu Office 365.<br><br>
+  - <strong>Tên đăng nhập (Email sinh viên):</strong> Dạng <code>[MSSV]@student.hiu.vn</code> hoặc email trường cấp.<br>
+  - <strong>Mật khẩu khởi tạo:</strong> Bạn đăng nhập vào <a href="https://student.hiu.vn" target="_blank">https://student.hiu.vn</a> ➔ Chọn menu <strong>"Thông tin chung"</strong> ➔ chọn <strong>"Thông tin sinh viên"</strong> để xem mật khẩu Office 365.<br><br>
 • <strong>3. Cách đăng nhập & Cài đặt ứng dụng Office 365 về máy tính:</strong><br>
-  - <em>Bước 1:</em> Mở trình duyệt web và truy cập: <a href="https://portal.office.com" target="_blank">https://portal.office.com</a>.<br>
+  - <em>Bước 1:</em> Mở trình duyệt web và truy cập: <a href="https://office.com/" target="_blank">https://Office.com</a>.<br>
   - <em>Bước 2:</em> Đăng nhập bằng tài khoản Email sinh viên và mật khẩu trường cấp.<br>
   - <em>Bước 3:</em> Tại trang chủ Microsoft, bấm nút <strong>"Cài đặt ứng dụng" (Install apps)</strong> ở góc trên bên phải màn hình ➔ chọn <strong>"Ứng dụng Microsoft 365" (Microsoft 365 apps)</strong> để tải bộ cài.<br>
   - <em>Bước 4:</em> Khởi chạy bộ cài đặt và hoàn tất kích hoạt bằng tài khoản HIU.<br><br>
 • <strong>4. Xác thực bảo mật 2 bước:</strong><br>
   - Sinh viên cần cài đặt ứng dụng <strong>Microsoft Authenticator</strong> trên điện thoại thông minh để quét mã QR và xác thực 2 bước an toàn khi đăng nhập.<br><br>
 • <strong>5. Đổi mật khẩu hoặc khôi phục khi quên:</strong><br>
-  - Bạn có thể chủ động đổi mật khẩu tại <a href="https://myaccount.microsoft.com" target="_blank">myaccount.microsoft.com</a> hoặc dùng chức năng Self-Service Password Reset (SSPR) của Microsoft.<br><br>
+  - Bạn có thể chủ động đổi mật khẩu tại <a href="https://myaccount.microsoft.com" target="_blank">https://myaccount.microsoft.com</a> hoặc dùng chức năng Self-Service Password Reset (SSPR) của Microsoft.<br><br>
     <div class="bot-action-links">
-      <a href="https://portal.office.com" target="_blank" class="btn-bot-action"><i class="fa-brands fa-microsoft"></i> Đăng nhập Office 365</a>
-      <a href="https://student.hiu.vn" target="_blank" class="btn-bot-action"><i class="fa-solid fa-arrow-up-right-from-square"></i> Xem pass trên student.hiu.vn</a>
+      <a href="https://office.com/" target="_blank" class="btn-bot-action"><i class="fa-brands fa-microsoft"></i> Đăng nhập Office 365</a>
       <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-dat-lai-mat-khau-tai-khoan-office-365/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-key"></i> Đổi mật khẩu Office 365</a>
       <button type="button" class="btn-bot-action" onclick="openTicketForm()"><i class="fa-solid fa-ticket"></i> Tạo phiếu hỗ trợ kỹ thuật</button>
     </div>`
@@ -453,13 +452,12 @@ const HIU_KNOWLEDGE_BASE = [
     response: `<strong>MẬT KHẨU TÀI KHOẢN OFFICE 365 XEM Ở ĐÂU?</strong><br><br>
     Chào bạn! Theo tài liệu hướng dẫn chính thức từ Cổng thông tin sinh viên HIU, sinh viên tra cứu mật khẩu Office 365 theo các bước sau:<br><br>
 • <strong>Bước 1:</strong> Truy cập cổng thông tin sinh viên: <a href="https://student.hiu.vn" target="_blank">https://student.hiu.vn</a>.<br>
-• <strong>Bước 2:</strong> Đăng nhập bằng <strong>Mã số sinh viên (MSSV)</strong> và mật khẩu portal sinh viên.<br>
+• <strong>Bước 2:</strong> Đăng nhập bằng <strong>Mã số sinh viên (MSSV)</strong> và mật khẩu portal sinh viên. Nếu bạn là <strong>sinh viên khoá 26 trở về sau</strong> thì mật khẩu sẽ là <strong>MSSV + ngày và tháng sinh</strong> của bạn.<br>
 • <strong>Bước 3:</strong> Vào menu <strong>"Thông tin chung"</strong> ➔ chọn mục <strong>"Thông tin sinh viên"</strong>.<br>
 • <strong>Bước 4:</strong> Mật khẩu tài khoản Office 365 do Nhà trường cấp sẽ hiển thị rõ tại dòng thông tin tài khoản của bạn.<br>
-• <strong>Bước 5:</strong> Sử dụng tài khoản này để đăng nhập vào <a href="https://portal.office.com" target="_blank">portal.office.com</a> hoặc hệ thống <a href="https://elearning.hiu.vn" target="_blank">elearning.hiu.vn</a>.<br><br>
+• <strong>Bước 5:</strong> Sử dụng tài khoản này để đăng nhập vào <a href="https://portal.office.com" target="_blank">https://portal.office.com</a> hoặc hệ thống <a href="https://elearning.hiu.vn" target="_blank">https://elearning.hiu.vn</a>.<br><br>
     <div class="bot-action-links">
       <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-xem-thong-tin-tren-cong-thong-tin-sinh-vien/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-file-lines"></i> Xem bài viết hướng dẫn chi tiết</a>
-      <a href="https://student.hiu.vn" target="_blank" class="btn-bot-action"><i class="fa-solid fa-arrow-up-right-from-square"></i> Vào cổng student.hiu.vn</a>
       <a href="https://portal.office.com" target="_blank" class="btn-bot-action"><i class="fa-brands fa-microsoft"></i> Đăng nhập Office 365</a>
     </div>`
   },
@@ -469,7 +467,7 @@ const HIU_KNOWLEDGE_BASE = [
     response: `<strong>HƯỚNG DẪN ĐĂNG NHẬP OFFICE 365 & XÁC THỰC 2 BƯỚC MICROSOFT AUTHENTICATOR</strong><br><br>
     Chào bạn! Nhằm bảo vệ an toàn cho tài khoản Office 365 và dữ liệu học tập, Trường ĐH Quốc tế Hồng Bàng áp dụng xác thực 2 bước qua Microsoft Authenticator:<br><br>
 • <strong>Bước 1:</strong> Tải ứng dụng <strong>Microsoft Authenticator</strong> từ Google Play Store (Android) hoặc Apple App Store (iOS) về điện thoại thông minh.<br>
-• <strong>Bước 2:</strong> Trên máy tính, truy cập <a href="https://portal.office.com" target="_blank">portal.office.com</a> và đăng nhập bằng email sinh viên trường cấp.<br>
+• <strong>Bước 2:</strong> Trên máy tính, truy cập <a href="https://office.com/" target="_blank">https://Office.com</a> và đăng nhập bằng email sinh viên trường cấp.<br>
 • <strong>Bước 3:</strong> Khi màn hình hiển thị thông báo <em>"More information required / Cần thêm thông tin"</em>, bấm <strong>Next (Tiếp tục)</strong> cho đến khi xuất hiện <strong>mã QR Code</strong>.<br>
 • <strong>Bước 4:</strong> Mở ứng dụng Microsoft Authenticator trên điện thoại ➔ Bấm dấu <strong>+</strong> ➔ Chọn <strong>"Tài khoản cơ quan hoặc trường học" (Work or school account)</strong> ➔ Quét mã QR hiển thị trên máy tính.<br>
 • <strong>Bước 5:</strong> Nhập số xác thực hiển thị trên màn hình máy tính vào điện thoại để hoàn tất liên kết bảo mật.<br><br>
@@ -484,34 +482,17 @@ const HIU_KNOWLEDGE_BASE = [
     response: `<strong>HƯỚNG DẪN CHUYỂN ỨNG DỤNG AUTHENTICATOR KHI ĐỔI ĐIỆN THOẠI MỚI</strong><br><br>
     Chào bạn! Khi bạn thay đổi điện thoại mới hoặc cần cập nhật số điện thoại khôi phục tài khoản Office 365, hãy thực hiện theo quy trình sau:<br><br>
 • <strong>1. Khi thiết bị cũ vẫn còn sử dụng được:</strong><br>
-  - Truy cập trang quản lý thông tin bảo mật của Microsoft: <a href="https://mysignins.microsoft.com/security-info" target="_blank">mysignins.microsoft.com/security-info</a>.<br>
+  - Truy cập trang quản lý thông tin bảo mật của Microsoft: <a href="https://mysignins.microsoft.com/security-info" target="_blank">https://mysignins.microsoft.com/security-info</a>.<br>
   - Đăng nhập bằng tài khoản Office 365 sinh viên.<br>
   - Bấm chọn <strong>"Add sign-in method" (Thêm phương thức đăng nhập)</strong> ➔ Chọn <strong>Authenticator app</strong> ➔ Dùng điện thoại mới quét mã QR để thêm thiết bị.<br>
   - Sau khi thêm thành công máy mới, bạn có thể xóa phương thức của máy cũ.<br>
 • <strong>2. Khi bạn đã mất điện thoại, hỏng máy hoặc không nhận được mã OTP:</strong><br>
-  - Vui lòng mang theo <strong>Thẻ sinh viên</strong> hoặc <strong>CCCD</strong> đến trực tiếp Văn phòng Phòng CNTT tại <strong>Lầu 09 - Tòa nhà 215 Điện Biên Phủ</strong> hoặc <strong>Cơ sở Nguyễn Gia Trí</strong>.<br>
-  - Hoặc gửi email về <code>itoffice@hiu.vn</code> (đính kèm ảnh chụp 2 mặt Thẻ sinh viên/CCCD và MSSV) để kỹ thuật viên IT hỗ trợ gỡ xác thực cũ.<br><br>
+  - Vui lòng mang theo <strong>Thẻ sinh viên</strong> hoặc <strong>CCCD</strong> đến trực tiếp Văn phòng Phòng CNTT tại <strong>Lầu 09 - Tòa nhà 215 Điện Biên Phủ</strong>, <strong>Cơ sở Nguyễn Gia Trí</strong> hoặc <strong>cơ sở Đầm Sen</strong>.<br>
+  - Hoặc gửi email về <code>itoffice@hiu.vn</code> (đính kèm ảnh chụp 2 mặt Thẻ sinh viên/CCCD và MSSV) và điền thông tin vấn đề đang gặp phải theo đường link: <a href="https://forms.cloud.microsoft/pages/responsepage.aspx?id=ck9XWmrjzUG9swCcvNVwhgcoLtzOegpApx06IUqmj3tUMkdZRTM5SjBYUEtIUlhJNjVKT0FPMjhLVS4u&route=shorturl" target="_blank">bit.ly/4jLGQwY</a> hay bạn cũng có thể nhấn nút tạo phiếu để kỹ thuật viên IT hỗ trợ gỡ xác thực cũ.<br><br>
     <div class="bot-action-links">
       <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-chuyen-ung-dung-microsoft-authenticator-khi-chuyen-thiet-bi-moi-va-cap-nhat-so-dien-thoai-tren-office-365/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-mobile-screen-button"></i> Xem bài hướng dẫn chuyển thiết bị</a>
       <a href="https://mysignins.microsoft.com/security-info" target="_blank" class="btn-bot-action"><i class="fa-solid fa-shield-halved"></i> Vào trang MySignIns</a>
-    </div>`
-  },
-  {
-    role: 'student',
-    keywords: [
-      "quên mật khẩu student", "reset mật khẩu student", "pass student", "mật khẩu student.hiu.vn",
-      "thư ký khoa", "quên pass portal", "quên mật khẩu portal sinh viên", "reset pass student",
-      "lấy lại mật khẩu student", "quên pass student.hiu.vn", "mất mật khẩu student", "mất pass student",
-      "quên mật khẩu cổng sinh viên", "lấy lại pass student", "mật khẩu student", "mất pass portal"
-    ],
-    response: `<strong>QUY TRÌNH ĐẶT LẠI MẬT KHẨU CỔNG THÔNG TIN SINH VIÊN (STUDENT.HIU.VN)</strong><br><br>
-    ⚠️ <strong>QUY ĐỊNH CHÍNH THỨC CỦA NHÀ TRƯỜNG:</strong><br><br>
-Khi các bạn sinh viên bị quên hoặc mất mật khẩu đăng nhập trên Cổng thông tin sinh viên <code>https://student.hiu.vn/</code>:<br><br>
-• 📢 <strong>Đơn vị hỗ trợ:</strong> Các bạn <strong>vui lòng liên hệ Thầy/Cô Thư ký Khoa</strong> thuộc Khoa/Viện bạn đang theo học để được hỗ trợ cấp lại mật khẩu.<br>
-• <strong>Giấy tờ chuẩn bị:</strong> Sinh viên chuẩn bị sẵn <strong>Thẻ sinh viên</strong> hoặc <strong>Căn cước công dân (CCCD)</strong> khi liên hệ văn phòng Khoa để được xác thực danh tính nhanh chóng.<br>
-• <em>Lưu ý:</em> Sau khi Thư ký Khoa cấp mật khẩu tạm thời, bạn đăng nhập ngay vào <a href="https://student.hiu.vn" target="_blank">student.hiu.vn</a> và tiến hành đổi mật khẩu mới để bảo mật thông tin học tập.<br><br>
-    <div class="bot-action-links">
-      <a href="https://student.hiu.vn" target="_blank" class="btn-bot-action"><i class="fa-solid fa-arrow-up-right-from-square"></i> Cổng student.hiu.vn</a>
+      <button type="button" class="btn-bot-action" onclick="openTicketForm()"><i class="fa-solid fa-ticket"></i> Tạo phiếu hỗ trợ kỹ thuật</button>
     </div>`
   },
   {
@@ -523,14 +504,13 @@ Khi các bạn sinh viên bị quên hoặc mất mật khẩu đăng nhập tr�
     ],
     response: `<strong>HƯỚNG DẪN ĐĂNG KÝ HỌC PHẦN TRÊN CỔNG STUDENT.HIU.VN</strong><br><br>
     Chào bạn! Để đăng ký môn học và tích lũy tín chỉ theo từng học kỳ, sinh viên thao tác trực tuyến như sau:<br><br>
-• <strong>Bước 1:</strong> Truy cập cổng thông tin: <a href="https://student.hiu.vn" target="_blank">https://student.hiu.vn</a> và đăng nhập bằng MSSV.<br>
+• <strong>Bước 1:</strong> Truy cập cổng thông tin: <a href="https://student.hiu.vn" target="_blank">student.hiu.vn</a> và đăng nhập bằng MSSV.<br>
 • <strong>Bước 2:</strong> Trong thời gian mở cổng đăng ký học phần (theo thông báo của Phòng Đào tạo), vào menu <strong>"Đăng ký học phần"</strong>.<br>
 • <strong>Bước 3:</strong> Chọn các học phần theo khung chương trình đào tạo hoặc học phần tương đương/tự chọn.<br>
 • <strong>Bước 4:</strong> Chọn nhóm lớp/thời khóa biểu phù hợp với lịch học của bạn, sau đó nhấn <strong>"Lưu đăng ký"</strong>.<br>
 • <strong>Bước 5:</strong> Kiểm tra lại danh sách môn học đã đăng ký thành công trong mục <em>"Kết quả đăng ký học phần"</em> và theo dõi học phí cần nộp.<br><br>
     <div class="bot-action-links">
       <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-dang-ky-hoc-phan/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-clipboard-check"></i> Xem bài viết Đăng ký học phần</a>
-      <a href="https://student.hiu.vn" target="_blank" class="btn-bot-action"><i class="fa-solid fa-arrow-up-right-from-square"></i> Vào student.hiu.vn</a>
     </div>`
   },
   {
@@ -538,13 +518,12 @@ Khi các bạn sinh viên bị quên hoặc mất mật khẩu đăng nhập tr�
     keywords: ["khôi phục học phần", "khôi phục học phần hủy", "học phần hủy", "mở lại lớp hủy"],
     response: `<strong>HƯỚNG DẪN ĐĂNG KÝ KHÔI PHỤC HỌC PHẦN HỦY</strong><br><br>
     Chào bạn! Trong trường hợp lớp học phần bị hủy do không đủ sĩ số hoặc bạn có nhu cầu đăng ký lại môn đã bị hủy:<br><br>
-• <strong>Bước 1:</strong> Đăng nhập vào cổng: <a href="https://student.hiu.vn" target="_blank">https://student.hiu.vn</a>.<br>
+• <strong>Bước 1:</strong> Đăng nhập vào cổng: <a href="https://student.hiu.vn" target="_blank">student.hiu.vn</a>.<br>
 • <strong>Bước 2:</strong> Vào menu <strong>"Đăng ký khôi phục học phần hủy"</strong> theo thời gian Nhà trường thông báo.<br>
 • <strong>Bước 3:</strong> Chọn học phần cần đề xuất khôi phục và xác nhận gửi yêu cầu trực tuyến.<br>
 • <strong>Bước 4:</strong> Phòng Quản lý Đào tạo sẽ xem xét nguyện vọng và cập nhật danh sách lớp học phần chính thức trên cổng thông tin.<br><br>
     <div class="bot-action-links">
       <a href="https://hiu.vn/huong-dan-su-dung/dang-ky-khoi-phuc-hoc-phan-huy-sinh-vien/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-rotate-left"></i> Xem hướng dẫn khôi phục học phần</a>
-      <a href="https://student.hiu.vn" target="_blank" class="btn-bot-action"><i class="fa-solid fa-arrow-up-right-from-square"></i> Vào student.hiu.vn</a>
     </div>`
   },
   {
@@ -552,13 +531,12 @@ Khi các bạn sinh viên bị quên hoặc mất mật khẩu đăng nhập tr�
     keywords: ["thi lại", "đăng ký thi lại", "rớt môn thi lại", "lệ phí thi lại", "lịch thi lại"],
     response: `<strong>HƯỚNG DẪN ĐĂNG KÝ THI LẠI TRÊN STUDENT.HIU.VN</strong><br><br>
     Chào bạn! Khi có thông báo tổ chức đợt thi lại từ Phòng Đào tạo dành cho sinh viên chưa đạt học phần:<br><br>
-• <strong>Bước 1:</strong> Sinh viên truy cập: <a href="https://student.hiu.vn" target="_blank">https://student.hiu.vn</a>.<br>
+• <strong>Bước 1:</strong> Sinh viên truy cập: <a href="https://student.hiu.vn" target="_blank">student.hiu.vn</a>.<br>
 • <strong>Bước 2:</strong> Vào menu <strong>"Đăng ký thi lại"</strong> ➔ Chọn các học phần cần thi lại.<br>
 • <strong>Bước 3:</strong> Xác nhận đăng ký và tiến hành thanh toán lệ phí thi lại theo quy định trực tuyến (qua VNPAY hoặc Bảo Kim).<br>
 • <strong>Bước 4:</strong> Theo dõi danh sách phòng thi, số báo danh và lịch thi chính thức trên cổng student trước ngày thi.<br><br>
     <div class="bot-action-links">
       <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-dang-ky-thi-lai/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-file-pen"></i> Xem hướng dẫn Đăng ký thi lại</a>
-      <a href="https://student.hiu.vn" target="_blank" class="btn-bot-action"><i class="fa-solid fa-arrow-up-right-from-square"></i> Vào student.hiu.vn</a>
     </div>`
   },
   {
@@ -575,7 +553,6 @@ Khi các bạn sinh viên bị quên hoặc mất mật khẩu đăng nhập tr�
     <div class="bot-action-links">
       <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-xem-ket-qua-hoc-tap-sinh-vien/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-chart-simple"></i> Hướng dẫn xem kết quả học tập</a>
       <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-xem-diem-ren-luyen/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-award"></i> Hướng dẫn xem điểm rèn luyện</a>
-      <a href="https://student.hiu.vn" target="_blank" class="btn-bot-action"><i class="fa-solid fa-arrow-up-right-from-square"></i> Vào student.hiu.vn</a>
     </div>`
   },
   {
@@ -605,7 +582,10 @@ Khi các bạn sinh viên bị quên hoặc mất mật khẩu đăng nhập tr�
   - Chọn các khoản học phí, lệ phí cần nộp ➔ Chọn cổng thanh toán (VNPAY / Thẻ ATM nội địa / Thẻ quốc tế Visa, Master / Quét mã QR ngân hàng) ➔ Hoàn tất giao dịch.<br>
 • <strong>Cách 2 (Thanh toán qua cổng Bảo Kim):</strong> Thực hiện theo hướng dẫn trên cổng liên kết Bảo Kim.<br>
 • <strong>Dành cho Phụ huynh:</strong> Phụ huynh có thể vào cổng thanh toán học phí dành riêng cho phụ huynh bằng cách nhập MSSV để thanh toán trực tiếp.<br>
-• <em>Học viên / Sinh viên đã tốt nghiệp:</em> Cũng có thể thanh toán các khoản dịch vụ trực tuyến (cấp bảng điểm, chứng nhận) tại cổng student.<br><br>
+• <em>Học viên / Sinh viên đã tốt nghiệp:</em> Cũng có thể thanh toán các khoản dịch vụ trực tuyến (cấp bảng điểm, chứng nhận) tại cổng student.<br>
+<div style="background: #FEF2F2; border-left: 4px solid #C8102E; color: #991B1B; padding: 8px 12px; border-radius: 6px; margin: 10px 0 12px 0; font-weight: 600; line-height: 1.45;">
+  <i class="fa-solid fa-triangle-exclamation" style="color: #C8102E; margin-right: 6px;"></i>Lưu ý: Các bạn sinh viên nên kiểm tra kỹ thông tin trước khi thực hiện giao dịch.
+</div>
     <div class="bot-action-links">
       <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-thanh-toan-hoc-phi-le-phi-truc-tuyen/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-credit-card"></i> Hướng dẫn thanh toán học phí online</a>
       <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-thanh-toan-hoc-phi-le-phi-bao-kim/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-wallet"></i> Hướng dẫn thanh toán Bảo Kim</a>
@@ -638,7 +618,7 @@ Khi các bạn sinh viên bị quên hoặc mất mật khẩu đăng nhập tr�
     response: `<strong>HƯỚNG DẪN SỬ DỤNG HỆ THỐNG E-LEARNING (ELEARNING.HIU.VN) & NỘP ĐỒ ÁN</strong><br><br>
     Chào bạn! Cổng E-learning là nền tảng học tập và nộp bài tập trực tuyến chính thức của Trường ĐH Quốc tế Hồng Bàng:<br><br>
 • <strong>1. Địa chỉ truy cập chính thức:</strong> <a href="https://elearning.hiu.vn" target="_blank">https://elearning.hiu.vn</a><br>
-• <strong>2. Cách đăng nhập:</strong> Bấm nút <strong>"OpenID Connect / Microsoft"</strong> và đăng nhập bằng <strong>Email + Mật khẩu tài khoản Office 365</strong> trường cấp.<br>
+• <strong>2. Cách đăng nhập:</strong> Bấm nút <strong>"Log in with Office 365"</strong> và đăng nhập bằng <strong>Email + Mật khẩu tài khoản Office 365</strong> trường cấp.<br>
 • <strong>3. Học tập & Tải tài liệu:</strong> Vào mục <em>"My courses / Khóa học của tôi"</em> để tải slide bài giảng, giáo trình PDF, xem video và tham gia diễn đàn môn học.<br>
 • <strong>4. Nộp bài tập & Nộp đồ án tốt nghiệp:</strong><br>
   - Nhấp vào mục bài tập/đồ án tương ứng (Assignment) ➔ Bấm <strong>"Add submission / Nộp bài"</strong>.<br>
@@ -666,7 +646,6 @@ Khi các bạn sinh viên bị quên hoặc mất mật khẩu đăng nhập tr�
 • <strong>3. Xem hướng dẫn chi tiết từng bước (kèm hình ảnh minh họa):</strong> Bạn vui lòng bấm vào nút bên dưới để xem đầy đủ tài liệu hướng dẫn chính thức từ Trường.<br><br>
     <div class="bot-action-links">
       <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-tham-gia-vao-lop-hoc-truc-tuyen/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-chalkboard-user"></i> Hướng dẫn tham gia vào lớp học trực tuyến</a>
-      <a href="https://student.hiu.vn" target="_blank" class="btn-bot-action"><i class="fa-solid fa-globe"></i> Vào cổng student.hiu.vn</a>
     </div>`
   },
   {
@@ -706,7 +685,6 @@ Khi các bạn sinh viên bị quên hoặc mất mật khẩu đăng nhập tr�
   - <strong>Theo dõi kết quả học tập & Điểm rèn luyện:</strong> Tra cứu điểm số học kỳ nhanh chóng ngay trên điện thoại.<br><br>
     <div class="bot-action-links">
       <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-su-dung-ung-dung-oneuni/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-mobile-screen"></i> Xem bài viết hướng dẫn OneUni</a>
-      <a href="https://student.hiu.vn" target="_blank" class="btn-bot-action"><i class="fa-solid fa-arrow-up-right-from-square"></i> Cổng student.hiu.vn</a>
     </div>`
   },
   {
@@ -729,13 +707,12 @@ Khi các bạn sinh viên bị quên hoặc mất mật khẩu đăng nhập tr�
     keywords: ["cập nhật thông tin sinh viên", "đề xuất cập nhật", "sửa thông tin", "đổi số điện thoại sinh viên", "đổi cccd", "thông tin sinh viên"],
     response: `<strong>HƯỚNG DẪN XEM & ĐỀ XUẤT CẬP NHẬT THÔNG TIN SINH VIÊN</strong><br><br>
     Chào bạn! Khi có thay đổi về thông tin cá nhân (Số điện thoại, địa chỉ liên hệ, email cá nhân, CCCD):<br><br>
-• <strong>Bước 1:</strong> Đăng nhập cổng: <a href="https://student.hiu.vn" target="_blank">https://student.hiu.vn</a>.<br>
+• <strong>Bước 1:</strong> Đăng nhập cổng: <a href="https://student.hiu.vn" target="_blank">student.hiu.vn</a>.<br>
 • <strong>Bước 2:</strong> Vào menu <strong>"Thông tin chung"</strong> ➔ chọn <strong>"Đề xuất cập nhật thông tin sinh viên"</strong>.<br>
 • <strong>Bước 3:</strong> Chỉnh sửa các trường thông tin cần thay đổi và tải đính kèm hình ảnh minh chứng (nếu có, ví dụ bản chụp CCCD mới).<br>
 • <strong>Bước 4:</strong> Bấm <strong>"Gửi đề xuất"</strong> để Phòng Quản lý Đào tạo / Phòng Công tác Sinh viên xét duyệt và cập nhật trên hệ thống quản lý học vụ.<br><br>
     <div class="bot-action-links">
       <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-xem-de-xuat-cap-nhat-thong-tin-sinh-vien/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-user-gear"></i> Hướng dẫn đề xuất cập nhật thông tin</a>
-      <a href="https://student.hiu.vn" target="_blank" class="btn-bot-action"><i class="fa-solid fa-arrow-up-right-from-square"></i> Vào student.hiu.vn</a>
     </div>`
   },
   {
@@ -749,28 +726,6 @@ Khi các bạn sinh viên bị quên hoặc mất mật khẩu đăng nhập tr�
 • Theo dõi tiến độ luận văn, luận án và tra cứu điểm số học phần chuyên ngành.<br><br>
     <div class="bot-action-links">
       <a href="https://hiu.vn/huong-dan-su-dung/hdsd-xem-thong-tin-tren-cong-student_danh-cho-hoc-vien-sdh/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-graduation-cap"></i> Hướng dẫn xem thông tin dành cho HV SĐH</a>
-      <a href="https://student.hiu.vn" target="_blank" class="btn-bot-action"><i class="fa-solid fa-arrow-up-right-from-square"></i> Vào student.hiu.vn</a>
-    </div>`
-  },
-  {
-    role: 'student',
-    keywords: ["đổi mật khẩu office 365", "đổi mật khẩu office", "đổi pass office", "đổi mật khẩu 365", "đặt lại mật khẩu office 365", "thay đổi mật khẩu office 365", "quên mật khẩu office 365", "quên mật khẩu office", "quên pass office", "quên pass 365", "lấy lại mật khẩu office 365", "đổi pass tài khoản trường", "đổi mật khẩu tài khoản office 365", "reset pass office 365", "reset mật khẩu office 365", "đổi pass office 365", "đổi mật khẩu email sinh viên", "đặt lại mật khẩu office", "đổi mật khẩu tài khoản"],
-    response: `<strong>HƯỚNG DẪN THAY ĐỔI & ĐẶT LẠI MẬT KHẨU TÀI KHOẢN OFFICE 365 SINH VIÊN</strong><br><br>
-    Chào bạn! Để thay đổi hoặc đặt lại mật khẩu tài khoản Microsoft Office 365 (Email sinh viên @hiu.vn), bạn thực hiện như sau:<br><br>
-• <strong>1. Thay đổi mật khẩu khi còn đăng nhập được:</strong><br>
-  - Truy cập <a href="https://portal.office.com" target="_blank">portal.office.com</a> hoặc <a href="https://myaccount.microsoft.com" target="_blank">myaccount.microsoft.com</a>.<br>
-  - Nhấp vào biểu tượng ảnh đại diện (góc trên bên phải) ➔ chọn <strong>"Xem tài khoản" (View account)</strong>.<br>
-  - Tại thẻ <strong>"Mật khẩu" (Password)</strong> ➔ bấm <strong>"Thay đổi mật khẩu"</strong>.<br>
-  - Nhập mật khẩu cũ, sau đó nhập mật khẩu mới và xác nhận (tối thiểu 8 ký tự, có chữ hoa, chữ thường, số và ký tự đặc biệt).<br><br>
-• <strong>2. Đặt lại mật khẩu khi quên (Self-Service Password Reset - SSPR):</strong><br>
-  - Truy cập trang đăng nhập Microsoft ➔ nhập email sinh viên ➔ bấm <strong>Tiếp theo</strong>.<br>
-  - Bấm chọn <strong>"Bạn quên mật khẩu?" (Forgot my password)</strong>.<br>
-  - Xác thực qua ứng dụng <strong>Microsoft Authenticator</strong> hoặc mã OTP gửi về số điện thoại đã đăng ký.<br>
-  - Tiến hành thiết lập mật khẩu mới.<br><br>
-• <em>Lưu ý:</em> Bạn cũng có thể vào <a href="https://student.hiu.vn" target="_blank">student.hiu.vn</a> (mục Thông tin chung ➔ Thông tin sinh viên) để xem mật khẩu khởi tạo, hoặc liên hệ trực tiếp Thư ký Khoa / Phòng CNTT nếu gặp sự cố.<br><br>
-    <div class="bot-action-links">
-      <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-dat-lai-mat-khau-tai-khoan-office-365/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-key"></i> Hướng dẫn đặt lại mật khẩu Office 365</a>
-      <a href="https://passwordreset.microsoftonline.com/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-shield-halved"></i> Cổng khôi phục mật khẩu Microsoft</a>
     </div>`
   },
   {
@@ -810,11 +765,6 @@ Khi các bạn sinh viên bị quên hoặc mất mật khẩu đăng nhập tr�
   - <em>Bước 3:</em> Bấm vào biểu tượng <strong>Cài đặt</strong> (hình bánh răng ⚙️ ở góc trên bên phải màn hình) ➔ Chọn <strong>Password (Change your password / Đổi mật khẩu)</strong>.<br>
   - <em>Bước 4:</em> Nhập mật khẩu cũ (Old password), sau đó nhập mật khẩu mới (Create new password) và xác nhận lại ➔ Bấm <strong>Submit</strong>.<br>
   - <em>Lưu ý quy chuẩn mật khẩu:</em> Độ dài tối thiểu 10 ký tự, bao gồm chữ hoa, chữ thường, chữ số và ít nhất 01 ký tự đặc biệt (không trùng với họ tên của Thầy/Cô).<br><br>
-• <strong>3. Quy trình cấp lại khi Quý Thầy/Cô quên mật khẩu Office 365:</strong><br>
-  - 📢 <em>Lưu ý quan trọng:</em> Đối với Cán bộ - Giảng viên, khi quên hoặc cần đặt lại mật khẩu Office 365, Quý Thầy/Cô <strong>liên hệ trực tiếp Phòng Công nghệ thông tin</strong> để được hỗ trợ kỹ thuật reset tức thì (không cần thông qua đơn vị trung gian):<br>
-  - <strong>Email tiếp nhận ưu tiên:</strong> <code>itoffice@hiu.vn</code> (Kính mong Thầy/Cô ghi rõ: Họ tên, Mã Cán bộ - Giảng viên, Khoa/Viện công tác).<br>
-  - <strong>Đường dây nóng IT:</strong> <code>028.7308.3456 (ext: 3435)</code> | Hotline trực 24/7: <strong>081 7971 901</strong>.<br>
-  - <strong>Văn phòng IT hỗ trợ trực tiếp:</strong> Lầu 09 – 215 Điện Biên Phủ hoặc Cơ sở Nguyễn Gia Trí.<br><br>
     <div class="bot-action-links">
       <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-su-dung-office-365/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-file-lines"></i> Xem bài viết Hướng dẫn sử dụng Office 365</a>
       <a href="https://portal.office.com" target="_blank" class="btn-bot-action"><i class="fa-brands fa-microsoft"></i> Cổng đăng nhập Office 365</a>
@@ -831,8 +781,8 @@ Khi các bạn sinh viên bị quên hoặc mất mật khẩu đăng nhập tr�
     response: `<strong>HƯỚNG DẪN DÀNH CHO QUÝ THẦY/CÔ: XÁC THỰC BẢO MẬT MICROSOFT AUTHENTICATOR</strong><br><br>
     Kính thưa Quý Thầy/Cô, ứng dụng <strong>Microsoft Authenticator</strong> là giải pháp xác thực 2 lớp (MFA) bắt buộc nhằm bảo vệ an toàn tài khoản email công vụ, dữ liệu bài giảng và thông tin nội bộ của Nhà trường:<br><br>
 • <strong>1. Kích hoạt ban đầu:</strong> Quý Thầy/Cô tải ứng dụng <em>Microsoft Authenticator</em> từ App Store (iOS) hoặc Google Play (Android). Khi đăng nhập Office 365 trên máy tính, hệ thống sẽ hiển thị mã QR Code để Thầy/Cô dùng camera quét kích hoạt.<br>
-• <strong>2. Khi chuyển sang điện thoại mới hoặc đổi số:</strong> Trước khi xóa app hoặc thanh lý điện thoại cũ, Quý Thầy/Cô vui lòng truy cập trang quản trị bảo mật <a href="https://mysignins.microsoft.com/security-info" target="_blank">mysignins.microsoft.com/security-info</a> bằng máy tính, chọn <em>"Add sign-in method"</em> để thêm thiết bị điện thoại mới.<br>
-• <strong>3. Khi Quý Thầy/Cô mất máy, hỏng thiết bị hoặc không nhận được mã OTP:</strong> Kính mời Quý Thầy/Cô liên hệ Phòng CNTT qua Hotline <code>028.7308.3456 (ext 3435)</code>, Hotline di động <code>081 7971 901</code> hoặc email <code>itoffice@hiu.vn</code> để kỹ thuật viên gỡ xác thực cũ và cấp mã tạm thời đăng nhập ngay.<br><br>
+• <strong>2. Khi chuyển sang điện thoại mới hoặc đổi số:</strong> Trước khi xóa app hoặc thanh lý điện thoại cũ, Quý Thầy/Cô vui lòng truy cập trang quản trị bảo mật <a href="https://mysignins.microsoft.com/security-info" target="_blank">https://mysignins.microsoft.com/security-info</a> bằng máy tính, chọn <em>"Add sign-in method"</em> để thêm thiết bị điện thoại mới.<br>
+• <strong>3. Khi Quý Thầy/Cô mất máy, hỏng thiết bị:</strong> Kính mời Quý Thầy/Cô liên hệ Phòng CNTT qua Hotline <code>028.7308.3456 (ext 3435)</code>, Hotline di động <code>081 7971 901</code> hoặc email <code>itoffice@hiu.vn</code> để kỹ thuật viên gỡ xác thực cũ và cấp mã tạm thời đăng nhập ngay.<br><br>
     <div class="bot-action-links">
       <a href="https://hiu.vn/huong-dan-su-dung/xac-thuc-2-buoc-qua-ung-dung-microsoft-authenticator/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-shield-halved"></i> Xem bài viết Xác thực 2 bước</a>
       <a href="https://mysignins.microsoft.com/security-info" target="_blank" class="btn-bot-action"><i class="fa-solid fa-lock"></i> Trang bảo mật MySignIns</a>
@@ -847,42 +797,33 @@ Khi các bạn sinh viên bị quên hoặc mất mật khẩu đăng nhập tr�
     ],
     response: `<strong>HƯỚNG DẪN DÀNH CHO QUÝ THẦY/CÔ: LƯU TRỮ ĐÁM MÂY ONEDRIVE</strong><br><br>
     Kính thưa Quý Thầy/Cô, tài khoản Office 365 do HIU cấp đi kèm dịch vụ lưu trữ đám mây OneDrive bảo mật cao phục vụ công tác giảng dạy:<br><br>
-• <strong>1. Truy cập OneDrive:</strong> Đăng nhập cổng <a href="https://portal.office.com" target="_blank">portal.office.com</a> ➔ Bấm vào biểu tượng ứng dụng (App launcher ở góc trên bên trái) ➔ Chọn <strong>OneDrive</strong>.<br>
+• <strong>1. Truy cập OneDrive:</strong> Đăng nhập cổng <a href="https://office.com/" target="_blank">https://Office.com</a> ➔ Bấm vào biểu tượng ứng dụng (App launcher ở góc trên bên trái) ➔ Chọn <strong>OneDrive</strong>.<br>
 • <strong>2. Lưu trữ & Đồng bộ dữ liệu:</strong> Thầy/Cô có thể tải lên bài giảng, đề thi, tài liệu nghiên cứu và đồng bộ tự động giữa máy tính cá nhân và đám mây.<br>
 • <strong>3. Chia sẻ tài liệu cho sinh viên và đồng nghiệp:</strong> Tạo liên kết chia sẻ quyền Xem (View only) hoặc Chỉnh sửa (Edit) thuận tiện mà không sợ thất lạc dữ liệu.<br><br>
     <div class="bot-action-links">
       <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-su-dung-onedrive/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-cloud"></i> Hướng dẫn sử dụng OneDrive trên Office 365</a>
-      <a href="https://portal.office.com" target="_blank" class="btn-bot-action"><i class="fa-brands fa-microsoft"></i> Cổng đăng nhập Office 365</a>
+      <a href="https://office.com/" target="_blank" class="btn-bot-action"><i class="fa-brands fa-microsoft"></i> Cổng đăng nhập Office 365</a>
     </div>`
   },
   {
     role: 'faculty',
     keywords: [
       "lịch giảng dạy", "lich giang day", "xem lịch dạy", "xem lich day", "lịch dạy giảng viên",
-      "đổi mật khẩu lecturer", "pass lecturer", "quên mật khẩu giảng viên", "quên mật khẩu portal",
-      "quên mật khẩu portal giảng viên", "quên pass portal", "quên mật khẩu lecturer",
-      "quên mật khẩu lecturer.hiu.vn", "đổi mật khẩu portal giảng viên", "đổi mật khẩu portal",
-      "reset mật khẩu giảng viên", "mật khẩu lecturer", "mật khẩu cổng giảng viên", "cổng giảng viên",
-      "lecturer.hiu.vn", "tra cứu lịch dạy", "xem thời khóa biểu giảng dạy", "lịch dạy học kỳ",
-      "thời khóa biểu gv", "đăng nhập portal giảng viên", "đăng nhập lecturer", "quên pass lecturer.hiu.vn",
-      "reset pass portal gv", "mất mật khẩu portal giảng viên", "cổng thông tin cán bộ giảng viên",
-      "portal giảng viên", "portal cbgv", "thời khóa biểu giảng viên", "lịch dạy tuần này"
+      "cổng giảng viên", "lecturer.hiu.vn", "tra cứu lịch dạy", "xem thời khóa biểu giảng dạy",
+      "lịch dạy học kỳ", "thời khóa biểu gv", "đăng nhập portal giảng viên", "đăng nhập lecturer",
+      "cổng thông tin cán bộ giảng viên", "portal giảng viên", "portal cbgv",
+      "thời khóa biểu giảng viên", "lịch dạy tuần này"
     ],
-    response: `<strong>HƯỚNG DẪN DÀNH CHO QUÝ THẦY/CÔ: LỊCH GIẢNG DẠY & ĐỔI MẬT KHẨU CỔNG LECTURER.HIU.VN</strong><br><br>
-    Kính thưa Quý Thầy/Cô, Cổng thông tin Cán bộ - Giảng viên (lecturer.hiu.vn) hỗ trợ Quý Thầy/Cô tra cứu kế hoạch giảng dạy và quản lý tài khoản portal thuận tiện:<br><br>
-• <strong>Cổng thông tin giảng viên:</strong> <a href="https://lecturer.hiu.vn" target="_blank">https://lecturer.hiu.vn</a><br>
-• <strong>1. Tra cứu Lịch giảng dạy:</strong><br>
-  - Quý Thầy/Cô đăng nhập vào <code>lecturer.hiu.vn</code> bằng tài khoản Cán bộ - Giảng viên.<br>
+    response: `<strong>HƯỚNG DẪN DÀNH CHO QUÝ THẦY/CÔ: TRA CỨU LỊCH GIẢNG DẠY CỔNG LECTURER.HIU.VN</strong><br><br>
+    Kính thưa Quý Thầy/Cô, Cổng thông tin Cán bộ - Giảng viên (lecturer.hiu.vn) hỗ trợ Quý Thầy/Cô tra cứu kế hoạch giảng dạy thuận tiện:<br><br>
+• <strong>Cổng thông tin giảng viên:</strong> <a href="https://lecturer.hiu.vn" target="_blank">lecturer.hiu.vn</a><br>
+• <strong>Tra cứu Lịch giảng dạy:</strong><br>
+  - Quý Thầy/Cô đăng nhập vào <a href="https://lecturer.hiu.vn" target="_blank">lecturer.hiu.vn</a> bằng tài khoản Cán bộ - Giảng viên.<br>
   - Chọn menu <strong>"Lịch giảng dạy"</strong> (hoặc tra cứu nhanh trên ứng dụng di động <strong>OneUni</strong>).<br>
-  - Quý Thầy/Cô có thể theo dõi chi tiết theo tuần, tháng, xem phòng học, ca học, cơ sở (Điện Biên Phủ hoặc Nguyễn Gia Trí) và danh sách sĩ số lớp.<br>
-• <strong>2. Đổi mật khẩu đăng nhập cổng giảng viên:</strong><br>
-  - Quý Thầy/Cô vào menu <strong>"Thông tin cá nhân"</strong> ➔ chọn mục <strong>"Đổi mật khẩu"</strong>.<br>
-  - Nhập mật khẩu hiện tại, nhập mật khẩu mới và xác nhận.<br>
-  - <em>Trường hợp Quý Thầy/Cô quên mật khẩu portal:</em> Kính mời Thầy/Cô liên hệ Phòng CNTT qua email <code>itoffice@hiu.vn</code> hoặc hotline <code>028.7308.3456 (ext 3435)</code> / <code>081 7971 901</code> để được hỗ trợ reset ngay.<br><br>
+  - Quý Thầy/Cô có thể theo dõi chi tiết theo tuần, tháng, xem phòng học, ca học, cơ sở (Điện Biên Phủ hoặc Nguyễn Gia Trí) và danh sách sĩ số lớp.<br><br>
     <div class="bot-action-links">
       <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-giang-vien-xem-lich-giang-day/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-calendar-days"></i> Hướng dẫn xem lịch giảng dạy</a>
       <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-giang-vien-su-dung-tich-hop-ms-team-vao-lich-giang/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-calendar-plus"></i> Tích hợp MS-Team vào lịch giảng</a>
-      <a href="https://lecturer.hiu.vn" target="_blank" class="btn-bot-action"><i class="fa-solid fa-chalkboard-user"></i> Vào cổng lecturer.hiu.vn</a>
     </div>`
   },
   {
@@ -900,7 +841,7 @@ Khi các bạn sinh viên bị quên hoặc mất mật khẩu đăng nhập tr�
 • <strong>Bước 3:</strong> Tại buổi học cần thao tác, Quý Thầy/Cô lựa chọn:<br>
   - <strong>Báo nghỉ / Báo dạy bù:</strong> Bấm <em>"Đăng ký nghỉ / Đăng ký dạy bù"</em> ➔ Nhập lý do, chọn thời gian và phòng học bù dự kiến.<br>
   - <strong>Đề xuất dạy thay:</strong> Bấm <em>"Đề xuất dạy thay"</em> ➔ Tìm kiếm và chọn Thầy/Cô Giảng viên dạy thay đã thỏa thuận.<br>
-• <strong>Bước 4 (Duyệt cấp Khoa):</strong> Ban Chủ nhiệm Khoa hoặc Thư ký Khoa truy cập phân hệ Quản lý cấp Khoa trên <code>lecturer.hiu.vn</code> để phê duyệt trực tuyến phiếu báo nghỉ/bù/dạy thay của Quý Thầy/Cô.<br><br>
+• <strong>Bước 4 (Duyệt cấp Khoa):</strong> Ban Chủ nhiệm Khoa hoặc Thư ký Khoa truy cập phân hệ Quản lý cấp Khoa trên <a href="https://lecturer.hiu.vn" target="_blank">lecturer.hiu.vn</a> để phê duyệt trực tuyến phiếu báo nghỉ/bù/dạy thay của Quý Thầy/Cô.<br><br>
     <div class="bot-action-links">
       <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-giang-vien-dang-ky-nghi-dang-ky-day-bu/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-file-signature"></i> Hướng dẫn đăng ký nghỉ/dạy bù</a>
       <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-giang-vien-de-xuat-day-thay/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-user-clock"></i> Hướng dẫn đề xuất dạy thay</a>
@@ -926,7 +867,6 @@ Khi các bạn sinh viên bị quên hoặc mất mật khẩu đăng nhập tr�
     <div class="bot-action-links">
       <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-su-dung-so-tay-giang-day-lop-hoc-phan/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-book-open"></i> Hướng dẫn Sổ tay giảng dạy</a>
       <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-giang-vien-diem-danh-sinh-vien/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-clipboard-user"></i> Hướng dẫn điểm danh sinh viên</a>
-      <a href="https://lecturer.hiu.vn" target="_blank" class="btn-bot-action"><i class="fa-solid fa-chalkboard-user"></i> Vào cổng lecturer.hiu.vn</a>
     </div>`
   },
   {
@@ -946,7 +886,6 @@ Khi các bạn sinh viên bị quên hoặc mất mật khẩu đăng nhập tr�
   - <strong>Đánh giá rèn luyện:</strong> Ghi nhận và phê duyệt điểm đánh giá rèn luyện học kỳ của sinh viên.<br><br>
     <div class="bot-action-links">
       <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-su-dung-so-tay-co-van-hoc-tap/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-user-graduate"></i> Xem hướng dẫn Sổ tay CVHT</a>
-      <a href="https://lecturer.hiu.vn" target="_blank" class="btn-bot-action"><i class="fa-solid fa-chalkboard-user"></i> Vào cổng lecturer.hiu.vn</a>
     </div>`
   },
   {
@@ -1011,14 +950,16 @@ Khi các bạn sinh viên bị quên hoặc mất mật khẩu đăng nhập tr�
 • <strong>Địa chỉ cổng E-learning:</strong> <a href="https://elearning.hiu.vn" target="_blank">https://elearning.hiu.vn</a><br><br>
 • <strong>1. Chuẩn bị giảng dạy:</strong> Quý Thầy/Cô đăng nhập bằng tài khoản email <code>@hiu.vn</code> (Microsoft Office 365) để truy cập danh sách lớp học phần được phân công.<br>
 • <strong>2. Xây dựng bài giảng E-learning:</strong> Kích hoạt <em>"Turn editing on"</em> ➔ Đăng tải tài liệu (PDF, Slide, Video, SCORM) ➔ Thiết lập bài tập (Assignment) và tạo bộ câu hỏi trắc nghiệm (Quiz).<br>
-• <strong>3. Tạo lớp học ảo & gắn mã code Teams:</strong> Quý Thầy/Cô tạo phòng học trên <strong>Microsoft Teams</strong> ➔ Lấy liên kết phòng họp hoặc mã Code lớp học ➔ Chèn trực tiếp vào khóa học trên E-learning để sinh viên tham gia đúng lịch.<br>
+• <strong>3. Quy trình tích hợp MS-Team vào lịch giảng:</strong><br>
+  - Đăng nhập hệ thống giảng dạy trực tuyến và mở mục <strong>Lịch giảng dạy</strong> của lớp học phần.<br>
+  - Chọn buổi dạy / lớp học phần trực tuyến cần tạo phòng học ➔ thực hiện thao tác <strong>tích hợp / gắn liên kết phòng họp MS-Team</strong> theo đúng hướng dẫn chi tiết từng bước của Trường.<br>
+  - Sau khi lưu, liên kết phòng học MS-Team sẽ tự động đồng bộ để Quý Thầy/Cô và sinh viên vào lớp đúng giờ.<br>
 • <strong>4. Sao lưu (Backup) & Phục hồi (Restore) khóa học:</strong> Quý Thầy/Cô sử dụng tính năng Course Management để sao lưu toàn bộ cấu trúc bài giảng và phục hồi sang học kỳ tiếp theo thuận tiện.<br>
 • <strong>5. Đánh giá & Chấm điểm:</strong> Thầy/Cô sử dụng sổ điểm điện tử Gradebook để chấm bài tập, bài kiểm tra và xuất file Excel bảng điểm quá trình.<br><br>
     <div class="bot-action-links">
       <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-cac-buoc-chuan-bi-giang-day-hoc-truc-tuyen-cho-giang-vien/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-list-check"></i> Các bước chuẩn bị giảng dạy</a>
       <a href="https://hiu.vn/huong-dan-su-dung/cac-buoc-xay-dung-bai-giang-e-elearning/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-chalkboard"></i> Các bước xây dựng bài giảng</a>
-      <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-giang-vien-tao-lop-hoc-ao-tren-elearing/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-video"></i> Tạo lớp học ảo & mã code</a>
-      <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-giang-vien-su-dung-tich-hop-ms-team-vao-lich-giang/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-calendar-plus"></i> Tích hợp MS-Team vào lịch giảng</a>
+      <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-giang-vien-su-dung-tich-hop-ms-team-vao-lich-giang/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-calendar-plus"></i> Hướng dẫn tích hợp MS-Team vào lịch giảng trực tuyến</a>
       <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-backup-restore-bai-giang/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-box-archive"></i> Hướng dẫn Backup & Restore</a>
       <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-su-dung-cong-cu-danh-gia-cham-diem/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-marker"></i> Công cụ đánh giá/chấm điểm</a>
     </div>`
@@ -1042,7 +983,6 @@ Khi các bạn sinh viên bị quên hoặc mất mật khẩu đăng nhập tr�
 • <strong>3. Xem tài liệu hướng dẫn chi tiết từng bước (kèm hình ảnh minh họa):</strong> Quý Thầy/Cô vui lòng bấm vào nút bên dưới để mở bài viết chính thức trên cổng thông tin HIU.<br><br>
     <div class="bot-action-links">
       <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-giang-vien-su-dung-tich-hop-ms-team-vao-lich-giang/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-calendar-plus"></i> Hướng dẫn tích hợp MS-Team vào lịch giảng trực tuyến</a>
-      <a href="https://lecturer.hiu.vn" target="_blank" class="btn-bot-action"><i class="fa-solid fa-chalkboard-user"></i> Vào cổng lecturer.hiu.vn</a>
     </div>`
   },
   {
@@ -1089,7 +1029,6 @@ Khi các bạn sinh viên bị quên hoặc mất mật khẩu đăng nhập tr�
   - <strong>Sổ tay lớp học phần:</strong> Theo dõi danh sách sinh viên và nhận thông báo học vụ tức thời từ Nhà trường.<br><br>
     <div class="bot-action-links">
       <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-giang-vien-su-dung-ung-dung-oneuni/" target="_blank" class="btn-bot-action"><i class="fa-solid fa-mobile-screen"></i> Hướng dẫn chi tiết OneUni GV</a>
-      <a href="https://lecturer.hiu.vn" target="_blank" class="btn-bot-action"><i class="fa-solid fa-chalkboard-user"></i> Cổng lecturer.hiu.vn</a>
     </div>`
   },
   // ================= CÁC MỤC DÙNG CHUNG & THỦ THUẬT TIN HỌC =================,
@@ -1891,7 +1830,7 @@ const HIU_SEMANTIC_CONCEPTS = [
   { id: 'exam_computer', terms: ['thi trac nghiem', 'phan mem thi', 'thi tren may', 'nop bai thi trac nghiem', 'bai thi trac nghiem'] },
   { id: 'elearning', terms: ['elearning', 'e-learning', 'e learning', 'lms', 'moodle', 'giang day truc tuyen', 'bai giang dien tu', 'nop bai tap', 'nop do an', 'nop tieu luan', 'tai bai giang', 'quiz'] },
   { id: 'online_class_student', terms: ['tham gia vao lop hoc truc tuyen', 'tham gia lop hoc truc tuyen', 'vao lop hoc truc tuyen', 'lop hoc truc tuyen'] },
-  { id: 'office365', terms: ['office 365', 'office365', 'office', 'm365', 'microsoft 365', 'word', 'excel', 'powerpoint', 'outlook', 'ban quyen office', 'cai office', 'tai office', 'portal.office.com', 'microsoft'] },
+  { id: 'office365', terms: ['office 365', 'office365', 'office', 'm365', 'microsoft 365', 'outlook', 'ban quyen office', 'cai office', 'tai office', 'portal.office.com', 'kich hoat word', 'kich hoat excel', 'ban quyen word'] },
   { id: 'teams', terms: ['teams', 'ms teams', 'microsoft teams', 'hop teams', 'lop teams', 'phong teams', 'ma code teams', 'code lop', 'lop hoc ao'] },
   { id: 'oneuni', terms: ['oneuni', 'one uni', 'app', 'ung dung di dong', 'diem danh qr', 'quet qr', 'qr code'] },
   { id: 'turnitin', terms: ['turnitin', 'turtini', 'turntin', 'turtin', 'turnit', 'dao van', 'chong dao van', 'kiem tra dao van', 'check dao van', 'trung lap', 'tuong dong', 'similarity', 'feedback studio'] },
@@ -2153,15 +2092,25 @@ function findBestKnowledgeMatch(items, normalizedQuery) {
   const unaccentedRaw = normalizeVietnameseSlangAndTypos(normalizedQuery);
   const unaccentedClean = cleanQueryText(unaccentedRaw);
 
-  const PASSWORD_INTENT_TERMS = [
+  // Các ý định đặt lại / đổi / quên / cấp lại mật khẩu -> không trả lời tự động, điều hướng thẳng về Phòng CNTT / Tạo Ticket
+  const PASSWORD_RESET_OR_CHANGE_TERMS = [
     'quen mat khau', 'quen pass', 'mat mat khau', 'mat pass', 'reset mat khau', 'reset pass',
     'lay lai mat khau', 'lay lai pass', 'doi mat khau', 'doi pass', 'dat lai mat khau', 'dat lai pass',
-    'thay doi mat khau', 'cap lai mat khau', 'khoi phuc mat khau', 'mat khau xem o dau'
+    'thay doi mat khau', 'cap lai mat khau', 'khoi phuc mat khau'
   ];
 
-  const hasPasswordIntent = PASSWORD_INTENT_TERMS.some(t => unaccentedRaw.includes(t)) || (
+  const hasPasswordResetOrChangeIntent = PASSWORD_RESET_OR_CHANGE_TERMS.some(t => unaccentedRaw.includes(t)) || (
     (unaccentedRaw.includes('mat khau') || unaccentedRaw.includes('pass')) &&
-    ['quen', 'mat', 'reset', 'doi', 'lay lai', 'cap lai', 'o dau'].some(w => unaccentedRaw.includes(w))
+    ['quen', 'bi mat', 'reset', 'doi', 'dat lai', 'lay lai', 'cap lai', 'khoi phuc'].some(w => new RegExp('\\b' + w + '\\b').test(unaccentedRaw))
+  );
+
+  if (hasPasswordResetOrChangeIntent) {
+    return '';
+  }
+
+  const hasPasswordIntent = unaccentedRaw.includes('mat khau xem o dau') || (
+    (unaccentedRaw.includes('mat khau') || unaccentedRaw.includes('pass')) &&
+    unaccentedRaw.includes('o dau')
   );
 
   // Active concepts in normalized query
@@ -2192,11 +2141,14 @@ function findBestKnowledgeMatch(items, normalizedQuery) {
     }
 
     let score = 0;
+    let hasConceptMatch = false;
+    let hasKeywordMatch = false;
 
     // 1. Concept match (+50 per matched concept)
     for (const cid of activeConcepts) {
       if (item._concepts.includes(cid)) {
         score += 50;
+        hasConceptMatch = true;
       }
     }
 
@@ -2216,8 +2168,10 @@ function findBestKnowledgeMatch(items, normalizedQuery) {
       const kwUn = removeVietnameseTones(kw).toLowerCase();
       if (unaccentedRaw.includes(kwUn) || unaccentedClean.includes(kwUn)) {
         score += Math.max(15, kwUn.length * 1.5);
+        hasKeywordMatch = true;
       } else if (unaccentedClean.length > 3 && kwUn.includes(unaccentedClean)) {
         score += 20;
+        hasKeywordMatch = true;
       }
     }
 
@@ -2248,8 +2202,13 @@ function findBestKnowledgeMatch(items, normalizedQuery) {
     }
     score += Math.min(bodyHits * 2, 20);
 
+    // Ưu tiên nhẹ (+4 điểm) cho bài đúng vai trò nếu điểm ngang nhau
+    if (score > 0 && typeof userRole !== 'undefined' && userRole && item.role === userRole) {
+      score += 4;
+    }
+
     if (score > 0) {
-      scoredCandidates.push({ item, score, cosineSim });
+      scoredCandidates.push({ item, score, cosineSim, hasConceptMatch, hasKeywordMatch });
     }
   }
 
@@ -2258,14 +2217,15 @@ function findBestKnowledgeMatch(items, normalizedQuery) {
   scoredCandidates.sort((a, b) => b.score - a.score);
   const top = scoredCandidates[0];
 
-  // Đủ độ tin cậy cao -> trả về trực tiếp bài viết khớp nhất
-  if (top.score >= 18) {
+  // Đủ độ tin cậy cao & có tín hiệu chủ đề thực sự (Concept / Keyword / TF-IDF Cosine >= 0.22)
+  const hasRealTopicSignal = top.hasConceptMatch || top.hasKeywordMatch || top.cosineSim >= 0.22;
+  if (top.score >= 30 && hasRealTopicSignal) {
     return top.item.response;
   }
 
   // Độ tin cậy trung bình (câu hỏi quá ngắn / mơ hồ) -> Gợi ý top 3 chủ đề gần đúng
-  if (top.score >= 8 && !hasPasswordIntent) {
-    const suggestions = scoredCandidates.filter(c => c.score >= 8).slice(0, 3);
+  if (top.score >= 16 && top.cosineSim >= 0.15 && !hasPasswordIntent) {
+    const suggestions = scoredCandidates.filter(c => c.score >= 16 && c.cosineSim >= 0.12).slice(0, 3);
     if (suggestions.length > 0) {
       return buildDidYouMeanHTML(suggestions, normalizedQuery);
     }
@@ -2284,17 +2244,10 @@ function generateSmartResponse(query) {
   const normalized = query.toLowerCase();
   let responseText = '';
 
-  // 1. Phân loại theo userRole đã chọn
+  // 1. Phân loại theo userRole đã chọn (tìm hợp nhất trong cả bài riêng vai trò + bài dùng chung 'all' để bài khớp cao nhất luôn thắng)
   if (userRole === 'student') {
-    // Ưu tiên 1: Tìm trong danh mục câu trả lời sinh viên
-    const studentItems = HIU_KNOWLEDGE_BASE.filter(item => item.role === 'student');
-    responseText = findBestKnowledgeMatch(studentItems, normalized);
-
-    // Ưu tiên 2: Nếu chưa có, tìm trong danh mục dùng chung ('all')
-    if (!responseText) {
-      const commonItems = HIU_KNOWLEDGE_BASE.filter(item => item.role === 'all');
-      responseText = findBestKnowledgeMatch(commonItems, normalized);
-    }
+    const studentAndCommonItems = HIU_KNOWLEDGE_BASE.filter(item => item.role === 'student' || item.role === 'all');
+    responseText = findBestKnowledgeMatch(studentAndCommonItems, normalized);
 
     // Lời chào sinh viên
     if (!responseText && (normalized.includes('xin chào') || normalized.includes('chào') || normalized.includes('hi') || normalized.includes('hello'))) {
@@ -2329,15 +2282,8 @@ function generateSmartResponse(query) {
   }
 
   if (userRole === 'faculty') {
-    // Ưu tiên 1: Tìm trong danh mục câu trả lời giảng viên
-    const facultyItems = HIU_KNOWLEDGE_BASE.filter(item => item.role === 'faculty');
-    responseText = findBestKnowledgeMatch(facultyItems, normalized);
-
-    // Ưu tiên 2: Nếu chưa có, tìm trong danh mục dùng chung ('all')
-    if (!responseText) {
-      const commonItems = HIU_KNOWLEDGE_BASE.filter(item => item.role === 'all');
-      responseText = findBestKnowledgeMatch(commonItems, normalized);
-    }
+    const facultyAndCommonItems = HIU_KNOWLEDGE_BASE.filter(item => item.role === 'faculty' || item.role === 'all');
+    responseText = findBestKnowledgeMatch(facultyAndCommonItems, normalized);
 
     // Lời chào giảng viên
     if (!responseText && (normalized.includes('xin chào') || normalized.includes('chào') || normalized.includes('hi') || normalized.includes('hello'))) {
@@ -2448,27 +2394,70 @@ function generateSmartResponse(query) {
 // Danh sách tệp đính kèm (ảnh / video) trong biểu mẫu tạo phiếu
 let ticketAttachedMedia = [];
 
+// Giới hạn dung lượng tệp đính kèm an toàn cho Power Automate / Excel Online
+const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024;   // Tối đa 5 MB / ảnh
+const MAX_VIDEO_SIZE_BYTES = 25 * 1024 * 1024;  // Tối đa 25 MB / video
+const MAX_TOTAL_MEDIA_BYTES = 40 * 1024 * 1024; // Tổng dung lượng tối đa 40 MB / phiếu
+
+function formatMediaSizeMB(bytes) {
+  return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+}
+
 // Xử lý chọn tệp đính kèm hình ảnh hoặc video
 window.handleTicketMediaSelect = function(e) {
   const files = Array.from(e.target.files);
   if (!files || files.length === 0) return;
 
-  const validFiles = files.filter(file => {
+  let runningTotalBytes = ticketAttachedMedia.reduce((sum, item) => sum + (item.size || 0), 0);
+  const errorMessages = [];
+  const validFiles = [];
+
+  for (const file of files) {
     const isImage = file.type.startsWith('image/');
     const isVideo = file.type.startsWith('video/');
-    if (!isImage && !isVideo) {
-      alert(`Tệp "${file.name}" không hợp lệ. Vui lòng chỉ chọn hình ảnh hoặc video!`);
-      return false;
-    }
-    // Giới hạn dung lượng 25MB
-    if (file.size > 25 * 1024 * 1024) {
-      alert(`Tệp "${file.name}" vượt quá dung lượng 25MB cho phép.`);
-      return false;
-    }
-    return true;
-  });
 
-  if (validFiles.length === 0) return;
+    if (!isImage && !isVideo) {
+      errorMessages.push(`Tệp "${file.name}" không đúng định dạng. Vui lòng chỉ chọn hình ảnh (JPG, PNG, GIF) hoặc video (MP4, MOV, WEBM).`);
+      continue;
+    }
+
+    if (isImage && file.size > MAX_IMAGE_SIZE_BYTES) {
+      errorMessages.push(`Ảnh "${file.name}" (${formatMediaSizeMB(file.size)}) vượt quá giới hạn tối đa 5 MB/ảnh.`);
+      continue;
+    }
+
+    if (isVideo && file.size > MAX_VIDEO_SIZE_BYTES) {
+      errorMessages.push(`Video "${file.name}" (${formatMediaSizeMB(file.size)}) vượt quá giới hạn tối đa 25 MB/video. Vui lòng cắt ngắn hoặc nén nhẹ hơn.`);
+      continue;
+    }
+
+    if (runningTotalBytes + file.size > MAX_TOTAL_MEDIA_BYTES) {
+      errorMessages.push(`Không thể thêm "${file.name}" (${formatMediaSizeMB(file.size)}) vì tổng dung lượng đính kèm vượt quá mức an toàn 40 MB/phiếu.`);
+      continue;
+    }
+
+    runningTotalBytes += file.size;
+    validFiles.push(file);
+  }
+
+  if (errorMessages.length > 0) {
+    if (typeof showTicketFormError === 'function') {
+      showTicketFormError(errorMessages.join(' '));
+    } else {
+      alert(errorMessages.join('\n'));
+    }
+  } else {
+    const alertEl = document.getElementById('ticketFormErrorAlert');
+    if (alertEl) {
+      alertEl.textContent = '';
+      alertEl.style.display = 'none';
+    }
+  }
+
+  if (validFiles.length === 0) {
+    e.target.value = '';
+    return;
+  }
 
   let loadedCount = 0;
   validFiles.forEach(file => {
@@ -2477,6 +2466,7 @@ window.handleTicketMediaSelect = function(e) {
       ticketAttachedMedia.push({
         name: file.name,
         type: file.type.startsWith('image/') ? 'image' : 'video',
+        size: file.size,
         dataUrl: evt.target.result
       });
       loadedCount++;
@@ -2511,7 +2501,8 @@ function renderTicketMediaPreviews() {
   if (imgCount > 0 && vidCount > 0) countStr = `${imgCount} ảnh, ${vidCount} video`;
   else if (imgCount > 0) countStr = `${imgCount} ảnh`;
   else if (vidCount > 0) countStr = `${vidCount} video`;
-  if (countText) countText.textContent = countStr + ' đính kèm';
+  const totalBytes = ticketAttachedMedia.reduce((sum, f) => sum + (f.size || 0), 0);
+  if (countText) countText.textContent = `${countStr} đính kèm (${formatMediaSizeMB(totalBytes)} / 40 MB)`;
 
   thumbsContainer.innerHTML = ticketAttachedMedia.map((media, idx) => `
     <div class="preview-thumb-box" title="${escapeHTML(media.name)} (Bấm xem)" onclick="openMediaLightbox('${media.dataUrl}', '${media.type}')">
@@ -2673,10 +2664,6 @@ function renderTicketCardHTML(ticket) {
         </div>` : ''}
         ${imageRow}
         ${videoRow}
-        <div class="ticket-row">
-          <span class="ticket-lbl">Bộ phận tiếp nhận:</span>
-          <span class="ticket-val" style="color: #2563EB; font-weight: 600;">${escapeHTML(ticket.department || 'Phòng Công nghệ thông tin HIU')}</span>
-        </div>
         <div class="ticket-row">
           <span class="ticket-lbl">Thời gian lập:</span>
           <span class="ticket-val" style="color: #64748B;">${ticket.createdAt}</span>
@@ -3408,8 +3395,7 @@ window.handleTicketSubmit = async function(e) {
     videoUrl: videos.length > 0 ? videos[0].dataUrl : '',
     videos: videos,
     status: 'Đã tiếp nhận',
-    createdAt: createdAt,
-    department: 'Phòng Công nghệ thông tin HIU'
+    createdAt: createdAt
   };
 
   // 1. Lưu trữ tạm phiếu vào bộ nhớ phiên HIUDatabase (sessionStorage - tự xóa khi đóng tab)
@@ -3424,6 +3410,7 @@ window.handleTicketSubmit = async function(e) {
 
   // 2. Tự động đồng bộ sang Google Sheets thời gian thực
   syncTicketToGoogleSheets(newTicket, "create");
+  syncTicketToExcelOnline(newTicket, "create");
 
   // 3. Đóng modal tạo phiếu và reset dữ liệu form
   window.closeTicketModal();
@@ -3491,8 +3478,9 @@ window.cancelSupportTicket = async function(ticketId) {
     `;
   }
 
-  // 3. Đồng bộ trạng thái đã huỷ sang Google Sheets
+  // 3. Đồng bộ trạng thái đã huỷ sang Google Sheets & Excel Online
   syncTicketToGoogleSheets({ ticketId: ticketId, status: "Đã huỷ" }, "cancel");
+  syncTicketToExcelOnline({ ticketId: ticketId, status: "Đã huỷ" }, "cancel");
 
   // 4. Thông báo trong khung chat
   appendBotMessage(`ℹ️ Phiếu tiếp nhận hỗ trợ <strong>#${ticketId}</strong> đã được huỷ thành công theo yêu cầu của bạn.`);
@@ -3523,8 +3511,7 @@ async function syncTicketToGoogleSheets(ticket, action = "create") {
       hasImage: !!(ticket.hasImage || (ticket.images && ticket.images.length > 0)),
       images: ticket.images || (ticket.imageUrl ? [ticket.imageUrl] : []),
       hasVideo: !!(ticket.hasVideo || (ticket.videos && ticket.videos.length > 0)),
-      videos: ticket.videos || (ticket.videoUrl ? [ticket.videoUrl] : []),
-      department: ticket.department || "Phòng Công nghệ thông tin HIU"
+      videos: ticket.videos || (ticket.videoUrl ? [ticket.videoUrl] : [])
     };
 
     fetch(GOOGLE_SHEETS_WEBHOOK_URL, {
@@ -3540,5 +3527,74 @@ async function syncTicketToGoogleSheets(ticket, action = "create") {
     });
   } catch (e) {
     console.warn("[GoogleSheetsSync] Ngoại lệ khi đồng bộ:", e);
+  }
+}
+
+// ==============================================================
+// ĐỒNG BỘ MICROSOFT EXCEL ONLINE (SHAREPOINT / ONEDRIVE - HoTroTaiKhoanSV.xlsx)
+// ==============================================================
+// Dán HTTP POST URL tạo từ Microsoft Power Automate (hoặc Make.com) vào dòng bên dưới:
+const EXCEL_ONLINE_WEBHOOK_URL = "https://default5a574f72e36a41cdbdb3009cbcd570.86.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/bf35532e130c43eea854551d846d553a/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=VNHHcNrtrZBWpLkFVhIjpE0O1k0eoPz1tBIv_Ks3V6E";
+
+async function syncTicketToExcelOnline(ticket, action = "create") {
+  if (!EXCEL_ONLINE_WEBHOOK_URL) return;
+
+  try {
+    const hasImg = !!(ticket.hasImage || (ticket.images && ticket.images.length > 0));
+    const hasVid = !!(ticket.hasVideo || (ticket.videos && ticket.videos.length > 0));
+
+    // Đóng gói danh sách ảnh & video đính kèm dạng Base64 thuần để Power Automate tự lưu vào OneDrive
+    const attachments = [];
+    const safePrefix = (ticket.ticketId || "HIU-IT").replace(/[^a-zA-Z0-9_-]/g, "");
+
+    const pushMediaList = (list, typeLabel, fallbackExt) => {
+      if (!Array.isArray(list)) return;
+      list.forEach((item, idx) => {
+        const dataUrl = typeof item === "string" ? item : (item && item.dataUrl ? item.dataUrl : "");
+        if (!dataUrl || !dataUrl.includes(",")) return;
+        const base64Body = dataUrl.split(",")[1];
+        const rawName = (item && item.name) ? item.name : `${typeLabel}_${idx + 1}.${fallbackExt}`;
+        const safeName = rawName.replace(/[^a-zA-Z0-9._-]/g, "_");
+        attachments.push({
+          name: `${safePrefix}_${typeLabel}_${idx + 1}_${safeName}`,
+          contentBytes: base64Body,
+          type: typeLabel
+        });
+      });
+    };
+
+    pushMediaList(ticket.images, "image", "png");
+    pushMediaList(ticket.videos, "video", "mp4");
+
+    const payload = {
+      action: action,
+      ticketId: ticket.ticketId || "",
+      createdAt: ticket.createdAt || new Date().toLocaleString("vi-VN"),
+      status: ticket.status || (action === "cancel" ? "Đã huỷ" : "Đã tiếp nhận"),
+      fullName: ticket.fullName || "",
+      studentId: ticket.studentId || "",
+      majorClass: ticket.majorClass || "",
+      studentEmail: ticket.studentEmail || "",
+      personalEmail: ticket.personalEmail || "",
+      phone: ticket.phone || "",
+      issueLabel: ticket.issueLabel || ticket.issueType || "",
+      question: ticket.question || "",
+      hasAttachment: (hasImg || hasVid) ? "Có" : "Không",
+      attachments: attachments
+    };
+
+    const response = await fetch(EXCEL_ONLINE_WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+
+    if (response.ok) {
+      console.log(`[ExcelOnlineSync] Đã đẩy phiếu #${ticket.ticketId} (${action}) sang Excel Online (HoTroTaiKhoanSV.xlsx).`);
+    } else {
+      console.warn(`[ExcelOnlineSync] Máy chủ phản hồi mã ${response.status} khi đẩy phiếu #${ticket.ticketId}.`);
+    }
+  } catch (e) {
+    console.warn("[ExcelOnlineSync] Lỗi khi đẩy dữ liệu sang Excel Online:", e);
   }
 }

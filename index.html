@@ -928,12 +928,10 @@
           <i class="fa-solid fa-chevron-left"></i>
         </button>
         <div class="chat-quick-actions" id="quickActionsContainer">
+          <button type="button" class="action-pill ticket-pill" onclick="openTicketForm()"><i class="fa-solid fa-ticket"></i> Tạo Ticket</button>
           <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-danh-cho-sinh-vien/" target="_blank" class="action-pill"><i class="fa-solid fa-graduation-cap"></i> HD Sinh viên</a>
           <a href="https://hiu.vn/huong-dan-su-dung/huong-dan-danh-cho-giang-vien/" target="_blank" class="action-pill"><i class="fa-solid fa-chalkboard-user"></i> HD Giảng viên</a>
-          <a href="https://student.hiu.vn" target="_blank" class="action-pill"><i class="fa-solid fa-globe"></i> student.hiu.vn</a>
-          <a href="https://lecturer.hiu.vn" target="_blank" class="action-pill"><i class="fa-solid fa-globe"></i> lecturer.hiu.vn</a>
           <a href="mailto:itoffice@hiu.vn" class="action-pill"><i class="fa-solid fa-envelope"></i> itoffice@hiu.vn</a>
-          <button type="button" class="action-pill ticket-pill" onclick="openTicketForm()"><i class="fa-solid fa-ticket"></i> Tạo Ticket</button>
         </div>
         <button type="button" class="btn-scroll-nav btn-scroll-right" id="actionsScrollRight" title="Cuộn sang phải" onclick="scrollContainer('quickActionsContainer', 160)">
           <i class="fa-solid fa-chevron-right"></i>
@@ -1036,10 +1034,10 @@
           <div class="form-group">
             <label for="ticketCategory">Bạn đang gặp vấn đề gì? <span class="required-star">*</span>:</label>
             <select id="ticketCategory" required>
-              <option value="Gặp sự cố truy cập student.hiu.vn / OneUni">Gặp sự cố truy cập student.hiu.vn / OneUni</option>
-              <option value="Quên mật khẩu đăng nhập Office 365">Quên mật khẩu đăng nhập Office 365</option>
-              <option value="Vấn đề ứng dụng xác thực (Authenticator) / đổi thiết bị">Vấn đề ứng dụng xác thực (Authenticator) / đổi thiết bị</option>
-              <option value="Sự cố sử dụng Microsoft Teams">Sự cố sử dụng Microsoft Teams</option>
+              <option value="Không truy cập được cổng thông tin người học student.hiu.vn / OneUni">Không truy cập được cổng thông tin người học student.hiu.vn / OneUni</option>
+              <option value="Không đăng nhập được tài khoản Office 365">Không đăng nhập được tài khoản Office 365</option>
+              <option value="Khi thay đổi thiết bị / điện thoại di động">Khi thay đổi thiết bị / điện thoại di động</option>
+              <option value="Sự cố khác">Sự cố khác</option>
             </select>
           </div>
 
@@ -1057,7 +1055,7 @@
                 <i class="fa-solid fa-paperclip"></i> Chọn hình ảnh / video đính kèm
               </button>
               <input type="file" id="ticketMediaFile" accept="image/*,video/*" multiple style="display: none;" onchange="handleTicketMediaSelect(event)">
-              <span class="media-hint-text">Hỗ trợ định dạng ảnh (JPG, PNG, GIF) và video (MP4, MOV, WEBM)</span>
+              <span class="media-hint-text">Hỗ trợ ảnh JPG, PNG, GIF (tối đa 5MB/ảnh) và video MP4, MOV, WEBM (tối đa 25MB/video; tổng ≤ 40MB)</span>
             </div>
             
             <!-- Khung xem trước hình ảnh / video -->

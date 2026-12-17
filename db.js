@@ -105,7 +105,6 @@
         videoName: ticket.videoName || '',
         videoUrl: ticket.videoUrl || '',
         videos: ticket.videos || (ticket.videoUrl ? [{ dataUrl: ticket.videoUrl, name: ticket.videoName || 'Video sự cố' }] : []),
-        department: ticket.department || 'Phòng Công nghệ thông tin HIU',
         status: ticket.status || 'Đã tiếp nhận',
         createdAt: ticket.createdAt || new Date().toLocaleString('vi-VN'),
         timestamp: ticket.timestamp || Date.now()
