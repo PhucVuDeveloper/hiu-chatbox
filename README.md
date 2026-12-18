@@ -43,8 +43,4 @@ Khi Thầy/Cô hoặc người dùng hỏi về bất kỳ nội dung nào thu�
   **`Mở trang Hướng dẫn Giảng viên (hiu.vn)`** dẫn thẳng tới `https://hiu.vn/huong-dan-su-dung/huong-dan-danh-cho-giang-vien/`.
 - Phản hồi nhanh chóng, chuẩn xác 100% dựa trên **Cơ sở dữ liệu tri thức chính thức của Phòng CNTT HIU** (HIU IT Knowledge Base).
 
----
-
-## 💻 Trải nghiệm trang web
-
-Truy cập trực tiếp tại: **https://hiu-chatbox.vercel.app**  
+--- 
